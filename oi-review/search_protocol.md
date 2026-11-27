@@ -41,6 +41,8 @@ Papers are selected for making a claim, not for quality, so weak papers are not 
 
 ## Update, Nov 1: scoring plan (not yet frozen)
 
+*Superseded by `method_v1_2.md` (8-9 Nov) and the draft exposure rule in `exposure/` (27 Nov). This section is kept as a record of the plan at the time.*
+
 - Core set: about 20 papers from the Include list, picked by a written rule (seed papers, most-cited empirical papers, all company claims). The rest are listed but not scored, and the paper says so.
 - Pilot: four papers scored blind by two people before the rubric is frozen. Anchors change only between rounds, with the date logged.
 - Scoring: rubric v1.1. One rater per paper, a second rater on about half. Raw scores are saved before consensus.

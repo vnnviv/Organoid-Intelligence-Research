@@ -145,14 +145,20 @@ def call_anthropic(model, system, user, temperature, max_tokens):
 
 def call_openai(model, system, user, temperature, max_tokens):
     key = os.environ.get("OPENAI_API_KEY") or sys.exit("Set OPENAI_API_KEY first.")
-    body = {"model": model, "temperature": temperature, "max_tokens": max_tokens,
+    # max_tokens is deprecated in Chat Completions; reasoning models (o-series, gpt-5*) reject it and
+    # also reject any non-default temperature. Send what the model accepts and log what was sent.
+    reasoning = model.lower().startswith(("o1", "o3", "o4", "gpt-5"))
+    body = {"model": model, "max_completion_tokens": max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+    if not reasoning:
+        body["temperature"] = temperature
     req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + key, "content-type": "application/json"})
     r = json.loads(urllib.request.urlopen(req, timeout=300).read())
     return r["choices"][0]["message"]["content"], {"response_id": r.get("id"), "model_reported": r.get("model"),
                                                    "usage": r.get("usage"),
+                                                   "temperature_sent": body.get("temperature", "not sent (model default)"),
                                                    "system_fingerprint": r.get("system_fingerprint")}
 
 
@@ -213,6 +219,9 @@ def cmd_score(a):
     os.makedirs(a.out, exist_ok=True)
     calls = open(os.path.join(a.out, "calls.jsonl"), "a", encoding="utf-8")
     caller = {"anthropic": call_anthropic, "openai": call_openai, "mock": call_mock}[a.provider]
+    if a.provider == "openai" and a.model.lower().startswith(("o1", "o3", "o4", "gpt-5")) and a.max_tokens < 16000:
+        print(f"WARNING: {a.model} counts reasoning tokens against --max-tokens ({a.max_tokens}); replies may be "
+              "empty or cut off. Consider --max-tokens 16000 or more, and record the value used.")
     checks_out, judg_out, failures = [], [], []
     for i, r in enumerate(rows):
         track = "Review" if r["Track"].strip().lower().startswith("rev") else "Empirical"
@@ -234,7 +243,7 @@ def cmd_score(a):
                 err = f"API error: {e}"
             calls.write(json.dumps({"time_utc": ts, "paper_id": r["Paper ID"], "attempt": attempt,
                                     "provider": a.provider, "model_requested": a.model,
-                                    "temperature": a.temperature, "max_tokens": a.max_tokens,
+                                    "temperature_requested": a.temperature, "max_tokens": a.max_tokens,
                                     "prompt_file": os.path.basename(a.prompt), "prompt_sha256": sha,
                                     "text_chars_sent": min(len(text), a.max_chars),
                                     "text_truncated": len(text) > a.max_chars, **meta,
@@ -266,7 +275,9 @@ def cmd_score(a):
         with open(os.path.join(a.out, "judgment.csv"), "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(judg_out[0])); w.writeheader(); w.writerows(judg_out)
     summary = {"run_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "provider": a.provider,
-               "model_requested": a.model, "rater_label": a.rater, "temperature": a.temperature,
+               "model_requested": a.model, "rater_label": a.rater, "temperature_requested": a.temperature,
+               "temperature_note": ("OpenAI reasoning models: temperature not sent; see temperature_sent in calls.jsonl"
+                                    if a.provider == "openai" and a.model.lower().startswith(("o1", "o3", "o4", "gpt-5")) else ""),
                "max_tokens": a.max_tokens, "max_chars": a.max_chars, "prompt_file": os.path.basename(a.prompt),
                "prompt_sha256": sha, "sources": len(rows), "scored": len(checks_out),
                "failed": [{"paper_id": p, "reason": e} for p, e in failures]}
