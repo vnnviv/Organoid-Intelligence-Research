@@ -5,7 +5,7 @@
 ## What was done before registration
 
 - Searching: pilot paper-index queries Q1–Q8, and pilot runs of PubMed S1 and arXiv S5 on 12 Nov 2026. Title/abstract screening was also done.
-- On 1 Nov 2026 we ran an AI pilot of rubric v1, committed to the public GitHub repo that day as `oi-review/pilot/pilot_scores_ai.csv` (commit c7b725b). The prompt was not AI-P1.1. The pilot produced item scores for five sources:
+- On 1 Nov 2026 we ran an AI pilot of rubric v1, committed to the public GitHub repo that day as `oi-review/pilot_v1/pilot_scores_ai.csv` (commit c7b725b). The prompt was not AI-P1.1. The pilot produced item scores for five sources:
 
   | Source | Items scored | How the AI read it |
   |---|---|---|
@@ -18,7 +18,7 @@
   These scores are not used as data.
 - Two sources were scored under the retired prompt AI-P1.0 and are held in a private locked file: [CONFIRM which two]. Protocol row 25 says they will be re-scored, so they are corpus sources and may be in the validation set.
 - The pilot write-up (`pilot/pilot_findings.md`) used Khajehnejad, Liu, Jordan and Smirnova to frame its eight anchor questions, and the human anchor revision responds to those questions. Kagan 2022 is listed there only as not read.
-- The 1 Nov scoring plan (`search_protocol.md`) proposed a blind human pilot on the four AI-pilot papers. [CONFIRM whether it was carried out, and by whom. If Tani or Gabe scored those papers, that is also covered by E6.]
+- The 1 Nov scoring plan (`../search/search_protocol_v1.md`) proposed a blind human pilot on the four AI-pilot papers. [CONFIRM whether it was carried out, and by whom. If Tani or Gabe scored those papers, that is also covered by E6.]
 - Khajehnejad and Liu are on the group reading list [CONFIRM full list]. Khajehnejad et al. is the target of the team's DQN Pong replication, and that replication cites Kagan et al.'s controls as a comparator.
 
 ## Why this matters

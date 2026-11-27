@@ -32,7 +32,7 @@ My first build gave the agent only the difference between consecutive states, so
 
 ## Run it
 
-`--obs` is `image`, `full` or `ball`. Smoke test: `python dqn.py --seeds 2 --obs ball --out results\smoke.csv`
+Run from this folder (`cd pong-replication`). `--obs` is `image`, `full` or `ball`. Smoke test: `python dqn.py --seeds 2 --obs ball --out results\smoke.csv`
 
 ## Files
 
@@ -45,4 +45,4 @@ My first build gave the agent only the difference between consecutive states, so
 
 Compare to the paper's reported DQN numbers, check the OSF code for input and epsilon, evaluate image mode, add A2C and PPO, report effect sizes with confidence intervals.
 
-Back to the [project overview](README.md).
+Back to the [project overview](../README.md).

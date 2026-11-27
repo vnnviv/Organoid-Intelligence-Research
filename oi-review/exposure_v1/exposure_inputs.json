@@ -1,10 +1,10 @@
 {
-  "status": "UNCONFIRMED - prefilled from UPDATE_NOTES (12 Nov); Vivian to confirm before registration",
+  "status": "UNCONFIRMED - prefilled from notes_v1_2.md (12 Nov addendum); Vivian to confirm before registration",
   "locked_file_papers": [],
   "_locked_file_papers_help": "Vivian: add the two papers scored under AI-P1.0 in the private locked file (full title, 'Surname' for 'X et al.' titles, or an alias below). Protocol row 25 says they will be re-scored, so they are corpus sources and may be in the validation set.",
   "reading_list": [
-    {"name": "Khajehnejad", "note": "per UPDATE_NOTES 12 Nov"},
-    {"name": "Liu", "note": "per UPDATE_NOTES 12 Nov"}
+    {"name": "Khajehnejad", "note": "per notes_v1_2.md, 12 Nov"},
+    {"name": "Liu", "note": "per notes_v1_2.md, 12 Nov"}
   ],
   "_reading_list_help": "Add every source on the group reading list or discussed at a sync since October. Unmatched or ambiguous names are reported as problems, never silently skipped.",
   "rater_attestations": [],

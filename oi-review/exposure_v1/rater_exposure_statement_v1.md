@@ -8,9 +8,9 @@ Answer honestly. A "yes" doesn't disqualify you. Before registration, it only me
 
 ## Part A (before registration)
 
-1. Have you opened `oi-review/pilot/pilot_scores_ai.csv` (in the repo or in any copy)?  Yes / No / Not sure
+1. Have you opened `oi-review/pilot_v1/pilot_scores_ai.csv` (in the repo or in any copy)?  Yes / No / Not sure
    If yes or not sure, roughly when, and which papers? ____________
-2. Have you read `oi-review/pilot/pilot_findings.md` (the AI pilot write-up)?  Yes / No / Not sure
+2. Have you read `oi-review/pilot_v1/pilot_findings.md` (the AI pilot write-up)?  Yes / No / Not sure
 3. Have you seen any AI-generated score, summary or rubric judgment for any source in the review? This includes chat, a sync, the workbook or the locked file.  Yes / No / Not sure
    If yes, which sources? ____________
 4. Did you score any source with the rubric before now? Examples are the 1 Nov plan's human pilot on four papers, or practice scoring.  Yes / No   Which? ____________
@@ -18,7 +18,7 @@ Answer honestly. A "yes" doesn't disqualify you. Before registration, it only me
 
 | Source | Seen AI output (E6) | Scored it before (E6) | Discussed how to score it (E6) | Read or discussed its content (record only) | None |
 |---|---|---|---|---|---|
-| (paste the original 20 validation sources and reserves 21-30 from `exposure_audit.csv`) | | | | | |
+| (paste the original 20 validation sources and reserves 21-30 from `output/exposure_audit.csv`) | | | | | |
 
 ### How Vivian uses this
 
