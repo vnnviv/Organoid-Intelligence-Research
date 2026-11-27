@@ -6,18 +6,18 @@ Run BEFORE any validation scoring and BEFORE OSF registration. Read-only: it nev
 edits the repo or the workbook. Output is a markdown report plus a CSV.
 
 Usage (from the repo root, Windows CMD or Linux):
-    python oi-review/exposure/exposure_audit.py --repo . --inputs oi-review/exposure/exposure_inputs.json --out oi-review/exposure
+    python oi-review/exposure_v1/exposure_audit.py --repo . --inputs oi-review/exposure_v1/exposure_inputs.json --out oi-review/exposure_v1/output
 Needs openpyxl to read the workbook (pip install openpyxl). Without it, pass
 --validation-csv Validation.csv (downloaded tab) and --reserves "id1;id2;...".
 
 Exposure rule (a source is EXPOSED if any one holds):
-  E1  it has AI scores in oi-review/pilot/pilot_scores_ai.csv (committed 1 Nov 2026, c7b725b)
+  E1  it has AI scores in oi-review/pilot_v1/pilot_scores_ai.csv (committed 1 Nov 2026, c7b725b)
   E2  it is one of the papers in the locked AI-P1.0 file (list in exposure_inputs.json)
-  E3  it is cited in the anchor questions of oi-review/pilot/pilot_findings.md
+  E3  it is cited in the anchor questions of oi-review/pilot_v1/pilot_findings.md
       ("Where the anchors are unclear"), i.e. it was used to develop the rubric
   E4  it is on the group reading list or was discussed at a sync (exposure_inputs.json)
   E5  it is the target of, or a cited comparator in, the team's own replication
-      (an ID or first-author name found in PONG_REPLICATION.md or DEVIATIONS.md)
+      (an ID or first-author name found in pong-replication/README.md or DEVIATIONS.md)
   E6  a rater declared prior exposure on the attestation form (exposure_inputs.json)
 Replacement rule: each exposed validation source is replaced by the next UNEXPOSED
 reserve of the SAME TRACK (Empirical vs Review/grey), in the reserve order of
@@ -119,7 +119,7 @@ def main():
     a = ap.parse_args()
     R = lambda *p: os.path.join(a.repo, *p)
     inputs = json.load(open(a.inputs, encoding="utf-8"))
-    sources = load_sources(R("oi-review", "review_sources.md"))
+    sources = load_sources(R("oi-review", "search", "review_sources.md"))
     problems = []
     if len(sources) != 41:
         problems.append(f"review_sources.md lists {len(sources)} Includes, expected 41")
@@ -132,7 +132,7 @@ def main():
                 val.append((r[0], r[1]))
         reserves_txt = a.reserves
     else:
-        val, reserves_txt = load_workbook_bits(R("oi-review", "OI_Critical_Review_Scoring_Sheet.xlsx"))
+        val, reserves_txt = load_workbook_bits(R("oi-review", "workbook", "OI_scoring_workbook_v1_2_2026-11-09.xlsx"))
     vset = []
     for i, (title, trk) in enumerate(val, 1):
         s = find_source(sources, title=title)
@@ -182,7 +182,7 @@ def main():
             problems.append(f"{code} input ambiguous: '{name}' matches " + "; ".join(f"#{x['n']} {x['title'][:50]}" for x in hits))
         return None
 
-    pilot_csv = R("oi-review", "pilot", "pilot_scores_ai.csv")
+    pilot_csv = R("oi-review", "pilot_v1", "pilot_scores_ai.csv")
     seen = {}
     for r in csv.DictReader(open(pilot_csv, encoding="utf-8")):
         seen.setdefault(r["paper_id"], [r["paper"], 0])[1] += 1
@@ -197,7 +197,7 @@ def main():
     for name in inputs.get("locked_file_papers", []):
         flag(match_input(name, "E2"), "E2", f"in locked AI-P1.0 file ({name})")
     # E3: only the anchor-question section counts (not the summary table or the 'not read' list)
-    findings = open(R("oi-review", "pilot", "pilot_findings.md"), encoding="utf-8").read()
+    findings = open(R("oi-review", "pilot_v1", "pilot_findings.md"), encoding="utf-8").read()
     m = re.search(r"## Where the anchors are unclear(.*?)(\n## |\Z)", findings, re.S)
     if not m:
         problems.append("pilot_findings.md: section 'Where the anchors are unclear' not found; E3 not applied")
@@ -212,9 +212,9 @@ def main():
         note = item.get("note", "") if isinstance(item, dict) else ""
         flag(match_input(name, "E4"), "E4", f"reading list/discussed ({name}) {note}".strip())
     repl_txt = ""
-    for f in ("PONG_REPLICATION.md", "DEVIATIONS.md"):
-        if os.path.exists(R(f)):
-            repl_txt += open(R(f), encoding="utf-8").read()
+    for f in (("pong-replication", "README.md"), ("pong-replication", "DEVIATIONS.md")):
+        if os.path.exists(R(*f)):
+            repl_txt += open(R(*f), encoding="utf-8").read()
     repl_ids = ids_in(repl_txt)
     for s in sources:
         first = re.match(r"([A-Z][a-z]+) et al", s["title"])

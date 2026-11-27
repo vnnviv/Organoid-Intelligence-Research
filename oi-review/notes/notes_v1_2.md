@@ -1,26 +1,8 @@
-# OI Review: Update Notes (Nov 2026)
+# OI Review: v1.2 notes (8-12 Nov 2026)
 
-9 Nov 2026 · Vivian Chan
+9 Nov 2026 · Vivian Chan. Addendum 12 Nov. Later changes: [notes_v1_2_1.md](notes_v1_2_1.md).
 
-## 27 Nov 2026 update (draft, not yet agreed by the team)
-
-- **The validation set has more exposure than the notes said.** Four validation sources, not three, have AI scores in the public `pilot/pilot_scores_ai.csv`: Khajehnejad (8), Liu Braille (10), Kagan 2022 (14) and Jordan FinalSpark (17). Khajehnejad, Liu and Jordan are also cited in the eight anchor questions in `pilot_findings.md`. Kagan is not, because it was not read, but it is cited as a comparator in the Pong replication. Khajehnejad is the replication's target.
-- **The 12 Nov swap proposal is withdrawn.** Swapping Khajehnejad and Liu for reserves 21 and 22 left Kagan and Jordan in the set. Reserve 21 is a review, so the split would also have changed from 14/6 to 13/7.
-- **Draft exposure rule (E1-E6), applied by `exposure/exposure_audit.py`.** Each exposed source is replaced by the next unexposed reserve of the same track, in Protocol row 26 order. On the current, unconfirmed inputs this gives 8 → 22, 10 → 23, 14 → 25, 17 → 26, and keeps the 14/6 split. The result is provisional until the inputs and rater statements are in. The exposed sources stay in the main corpus with mandatory human verification.
-- Still needed before registration:
-  - Vivian confirms the locked AI-P1.0 papers and the full reading list in `exposure/exposure_inputs.json`.
-  - Tani and Gabe complete `exposure/rater_exposure_statement.md`.
-  - Re-run the audit.
-  - Edit Protocol rows 19, 22, 26 and 27, the Validation tab (columns K and L) and the Checks tab rows (`exposure/protocol_changelog_entry.md`). Until then, method_v1_2.md is ahead of the workbook on rows 22 and 27.
-  - Add `exposure/OSF_prior_exposure_section.md` to the registration.
-- Team decisions:
-  - Indirect exposure. Do sources from the same company or group as an exposed paper count? Candidates are validation 9 (FinalSpark homepage), validations 11 and 12 (reported to be Cortical Labs/Kagan group; check authorship) and reserve 30 (CL1).
-  - Grey literature. Should grey sources be replaced only by grey?
-  - Off-by-2 rule. `agreement.py` codes the per-item rule as `off2 <= max(1, round(0.10*n))`, which allows 1 in 6 (17%) on review items, against the stated "at most 10%". Fix the code or the wording before registration.
-- `run_ai.py`: the OpenAI path now sends `max_completion_tokens` and leaves out temperature for reasoning models, and logs what was sent. Still untested against a real model.
-- `agreement.py`: the per-item table now says "always human-verified" for judgment and review items, so "AI-assisted" can't be read as auto-accept.
-
-## 12 Nov 2026 update
+## Addendum, 12 Nov 2026
 
 - Merged pull request #1 (rubric v1.2, method notes, agreement.py, update notes) into main.
 - Ran PubMed S1 and arXiv S5 as planned: 1,723 and 23 records, 1,685 new after de-duplication against Screening_Log. Logged on Search_Log; records to screen are in the Drive sheet "OI_search_S1_S5_new_records_to_screen (2026-11-12)".
@@ -60,7 +42,7 @@ v1.1 added a review track and tightened the scoring rules; v1.2 (draft, not froz
 - Independent replication is a recorded descriptor, not a scored item, so papers are not marked down for the field's age.
 - Claims are logged on the Claims tab before CC is scored.
 
-**v1.2 draft (8 Nov)** — full checks in [rubric_v1_2_checks.md](rubric_v1_2_checks.md)
+**v1.2 draft (8 Nov)** — full checks in [rubric_v1_2_checks.md](../rubric/rubric_v1_2_checks.md)
 
 | Type | Items | How scored | Who checks |
 | --- | --- | --- | --- |
@@ -75,7 +57,7 @@ v1.1 added a review track and tightened the scoring rules; v1.2 (draft, not froz
 
 ## Validation, acceptance and routing
 
-The AI is used on the main corpus only if it is non-inferior to a human rater on 20 random sources, and every rule was set before any scores exist. Full text in [method_v1_2.md](method_v1_2.md).
+The AI is used on the main corpus only if it is non-inferior to a human rater on 20 random sources, and every rule was set before any scores exist. Full text in [method_v1_2.md](../method/method_v1_2.md).
 
 **Validation set.** All 41 Includes were randomly ordered (seed 202611082, stratified about 2 empirical per review). Sources 1-20 are the validation set: 14 empirical, 6 review/grey. Sources 21-30 are a reserve list (Protocol row 26). The earlier hand-picked 9-source set is withdrawn.
 
@@ -143,20 +125,20 @@ python agreement.py --score AI_checks.csv > AI_item_scores.csv
 
 The first gives pair kappas, AC2, bootstrap CIs and the primary decision. The second gives per-check sensitivity and specificity with Wilson 95% CIs, AI1-AI2 agreement and "can't tell" rates. The third turns AI check answers into item scores. Each was tested on synthetic data and on empty and wrong files.
 
-## GitHub updates
+## Files added in v1.2
 
 | Date | File | Change |
 | --- | --- | --- |
-| 9 Nov | `oi-review/UPDATE_NOTES.md` | These notes |
-| 9 Nov | `oi-review/rubric_v1_2_checks.md` | Rubric v1.2 draft: checks and scoring rules |
-| 9 Nov | `oi-review/method_v1_2.md` | Method, validation, acceptance and routing rules, known limits, how to run the script |
+| 9 Nov | `oi-review/notes/notes_v1_2.md` | These notes |
+| 9 Nov | `oi-review/rubric/rubric_v1_2_checks.md` | Rubric v1.2 draft: checks and scoring rules |
+| 9 Nov | `oi-review/method/method_v1_2.md` | Method, validation, acceptance and routing rules, known limits, how to run the script |
 | 9 Nov | `oi-review/analysis/agreement.py` | Analysis script, plus synthetic test files in `test_data/` |
-| 9 Nov | `oi-review/OI_Critical_Review_Scoring_Sheet.xlsx` | Fresh export of the live workbook; checked to contain no AI or rater scores |
+| 9 Nov | `oi-review/workbook/OI_scoring_workbook_v1_2_2026-11-09.xlsx` | Fresh export of the live workbook; checked to contain no AI or rater scores |
 | 9 Nov | `README.md` | Current status, plan and file list |
 
 Left out on purpose: scratch build files, and the private locked file with exploratory AI scores (the repo is public).
 
-Already public before this week: `oi-review/pilot/pilot_scores_ai.csv` holds AI scores for five papers. Four of them (Khajehnejad, Liu, Jordan and Kagan 2022) are validation sources, and the draft 27 Nov exposure rule replaces them. Raters must not open it before scoring, and the OSF registration must disclose it.
+Already public before this week: `oi-review/pilot_v1/pilot_scores_ai.csv` holds AI scores for five papers. Four of them (Khajehnejad, Liu, Jordan and Kagan 2022) are validation sources, and the draft 27 Nov exposure rule replaces them. Raters must not open it before scoring, and the OSF registration must disclose it.
 
 ## Known limits and risks
 
@@ -170,19 +152,7 @@ Already public before this week: `oi-review/pilot/pilot_scores_ai.csv` holds AI 
 
 ## Next steps
 
-The rubric freeze is the blocker: nothing downstream can start until the first two items are done.
-
-- [ ] Rewrite anchors and checks (Anchor_Revision, Check_Items): Margaret or an instructor
-- [ ] Recruit 3 outside experts and collect Expert_Review ratings: Vivian
-- [ ] Write and freeze prompt AI-P1.1: Vivian (the scripted runner `run_ai.py` exists; test it against a real model)
-- [ ] Run Search_Log S1-S8; second screener on 20% plus Maybes: Tani
-- [ ] Apply the exposure rule: confirm the inputs, get rater statements, re-run the audit, update the Protocol, Validation and Checks tabs, and add the OSF section: Vivian, Tani and Gabe
-- [ ] Register Protocol, rubric v1.2 and analysis plan on OSF, including the prior-exposure section: team
-- [ ] Blind scoring of the 20 validation sources: Tani and Gabe
-- [ ] Two AI runs, paste last, run agreement.py: Vivian
-- [ ] Change workbook sharing from "anyone with link" to named editors: Vivian
-- [x] Merge pull request #1 (done 12 Nov)
-- [ ] Tell Tani about the method change and file RM 7: Vivian
+The live checklist is in [../README.md](../README.md#next-steps). It was kept here until v1.2.1.
 
 ## Sources
 
