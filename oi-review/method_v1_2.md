@@ -1,6 +1,6 @@
 # Method v1.2: LLM-assisted appraisal with human validation
 
-Copied from the Protocol tab of the workbook (2026-11-09). The workbook is the source of truth; if the two differ, the workbook wins.
+Copied from the Protocol tab of the workbook (2026-11-09). The workbook is the source of truth; if the two differ, the workbook wins. Exception (27 Nov draft): the validation-set and registration-timing paragraphs below were updated here first. Paste `exposure/protocol_changelog_entry.md` into Protocol rows 22 and 27 to bring the workbook back in line.
 
 ## Method (revised 2026-11-08 after rigor audit)
 
@@ -8,7 +8,7 @@ LLM-assisted appraisal, validated before use. 1) A human revises the rubric anch
 
 ## Validation set (revised 2026-11-08)
 
-All 41 Includes were put in random order (Python random.Random(202611082), stratified so about two empirical sources per review/grey source). Sources 1-20 form the validation set (14 empirical, 6 review/grey). No source was hand-picked; three of them (Khajehnejad, Liu Braille, Jordan FinalSpark) had an earlier exploratory AI pass, which is disclosed. The 9-source set from earlier the same day is withdrawn.
+All 41 Includes were put in random order (Python random.Random(202611082), stratified so about two empirical sources per review/grey source). Sources 1-20 form the validation set (14 empirical, 6 review/grey). No source was hand-picked. Four of them (Khajehnejad, Liu Braille, Jordan FinalSpark and Kagan 2022) have AI pilot scores in a public file. Three of them (not Kagan) are also cited in the pilot's anchor questions. A draft exposure rule (see `exposure/`, 27 Nov) would replace all four with reserves 22, 23, 25 and 26. This is provisional until the inputs and rater statements are confirmed before registration. The 9-source set from earlier the same day is withdrawn.
 
 ## Acceptance rule (revised 2026-11-08, set before any validation scores exist)
 
@@ -20,7 +20,7 @@ Audit issue C2: anchors and prompt AI-P1.0 were drafted with AI help. No further
 
 ## Registration timing (honest statement for OSF)
 
-Searching and title/abstract screening were done before registration; two sources had an exploratory AI scoring pass. Registration happens before any validation or main-corpus appraisal scores exist.
+Searching and title/abstract screening were done before registration. Five sources have AI pilot scores in a public file (1 Nov 2026), and two were scored under AI-P1.0 in a locked file. See the prior-exposure section. Registration happens before any validation or main-corpus appraisal scores exist.
 
 ## Search (revised 2026-11-08, audit issue C4)
 

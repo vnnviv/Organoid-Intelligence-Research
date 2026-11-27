@@ -2,6 +2,24 @@
 
 9 Nov 2026 · Vivian Chan
 
+## 27 Nov 2026 update (draft, not yet agreed by the team)
+
+- **The validation set has more exposure than the notes said.** Four validation sources, not three, have AI scores in the public `pilot/pilot_scores_ai.csv`: Khajehnejad (8), Liu Braille (10), Kagan 2022 (14) and Jordan FinalSpark (17). Khajehnejad, Liu and Jordan are also cited in the eight anchor questions in `pilot_findings.md`. Kagan is not, because it was not read, but it is cited as a comparator in the Pong replication. Khajehnejad is the replication's target.
+- **The 12 Nov swap proposal is withdrawn.** Swapping Khajehnejad and Liu for reserves 21 and 22 left Kagan and Jordan in the set. Reserve 21 is a review, so the split would also have changed from 14/6 to 13/7.
+- **Draft exposure rule (E1-E6), applied by `exposure/exposure_audit.py`.** Each exposed source is replaced by the next unexposed reserve of the same track, in Protocol row 26 order. On the current, unconfirmed inputs this gives 8 → 22, 10 → 23, 14 → 25, 17 → 26, and keeps the 14/6 split. The result is provisional until the inputs and rater statements are in. The exposed sources stay in the main corpus with mandatory human verification.
+- Still needed before registration:
+  - Vivian confirms the locked AI-P1.0 papers and the full reading list in `exposure/exposure_inputs.json`.
+  - Tani and Gabe complete `exposure/rater_exposure_statement.md`.
+  - Re-run the audit.
+  - Edit Protocol rows 19, 22, 26 and 27, the Validation tab (columns K and L) and the Checks tab rows (`exposure/protocol_changelog_entry.md`). Until then, method_v1_2.md is ahead of the workbook on rows 22 and 27.
+  - Add `exposure/OSF_prior_exposure_section.md` to the registration.
+- Team decisions:
+  - Indirect exposure. Do sources from the same company or group as an exposed paper count? Candidates are validation 9 (FinalSpark homepage), validations 11 and 12 (reported to be Cortical Labs/Kagan group; check authorship) and reserve 30 (CL1).
+  - Grey literature. Should grey sources be replaced only by grey?
+  - Off-by-2 rule. `agreement.py` codes the per-item rule as `off2 <= max(1, round(0.10*n))`, which allows 1 in 6 (17%) on review items, against the stated "at most 10%". Fix the code or the wording before registration.
+- `run_ai.py`: the OpenAI path now sends `max_completion_tokens` and leaves out temperature for reasoning models, and logs what was sent. Still untested against a real model.
+- `agreement.py`: the per-item table now says "always human-verified" for judgment and review items, so "AI-assisted" can't be read as auto-accept.
+
 ## 12 Nov 2026 update
 
 - Merged pull request #1 (rubric v1.2, method notes, agreement.py, update notes) into main.
@@ -138,14 +156,14 @@ The first gives pair kappas, AC2, bootstrap CIs and the primary decision. The se
 
 Left out on purpose: scratch build files, and the private locked file with exploratory AI scores (the repo is public).
 
-Already public before this week: `oi-review/pilot/pilot_scores_ai.csv` holds AI scores for Khajehnejad, Liu and Jordan, three of the 20 validation sources. Raters must not open it before scoring, and the OSF registration should disclose it.
+Already public before this week: `oi-review/pilot/pilot_scores_ai.csv` holds AI scores for five papers. Four of them (Khajehnejad, Liu, Jordan and Kagan 2022) are validation sources, and the draft 27 Nov exposure rule replaces them. Raters must not open it before scoring, and the OSF registration must disclose it.
 
 ## Known limits and risks
 
 1. **The reference standard is two student raters.** A reviewer can ask why their consensus counts as truth. Have Margaret or an outside expert settle 0-vs-2 disputes, and state who the raters were.
 2. **The checks were drafted with AI help.** Same circularity as audit issue C2; the human rewrite and expert ratings must cover Check_Items before the freeze.
 3. **14 empirical sources is a small validation set.** Even 13 of 14 correct gives a lower 95% bound of about 0.69, so the blind audit is the main evidence for auto-accepted scores.
-4. **AI runs are not reproducible yet.** A script must record the model version, temperature, prompt version and date. This is the biggest open gap.
+4. **AI runs are scripted but not yet tested.** `run_ai.py` records the model, settings, prompt hash, date and raw reply, but it has only been run with a mock model. Test it on one real source per model before the validation run.
 5. **Rare "yes" answers.** Checks such as public code or full-system energy measurement may have too few positives to estimate sensitivity; the script flags these and the paper should say so.
 6. **Workload is still real.** Each rater fills about 23 quick checks plus the judgment items for 20 sources. The time saved comes from the main corpus, not from validation.
 7. **The agreement test may fail.** Given published AI-human kappa of 0.3-0.5, an inconclusive result is possible; then the AI part is reported as exploratory and humans score the corpus.
@@ -156,13 +174,15 @@ The rubric freeze is the blocker: nothing downstream can start until the first t
 
 - [ ] Rewrite anchors and checks (Anchor_Revision, Check_Items): Margaret or an instructor
 - [ ] Recruit 3 outside experts and collect Expert_Review ratings: Vivian
-- [ ] Write and freeze prompt AI-P1.1; set up a scripted AI run that logs model, settings and date: Vivian
+- [ ] Write and freeze prompt AI-P1.1: Vivian (the scripted runner `run_ai.py` exists; test it against a real model)
 - [ ] Run Search_Log S1-S8; second screener on 20% plus Maybes: Tani
-- [ ] Register Protocol, rubric v1.2 and analysis plan on OSF, disclosing the public pilot file: team
+- [ ] Apply the exposure rule: confirm the inputs, get rater statements, re-run the audit, update the Protocol, Validation and Checks tabs, and add the OSF section: Vivian, Tani and Gabe
+- [ ] Register Protocol, rubric v1.2 and analysis plan on OSF, including the prior-exposure section: team
 - [ ] Blind scoring of the 20 validation sources: Tani and Gabe
 - [ ] Two AI runs, paste last, run agreement.py: Vivian
 - [ ] Change workbook sharing from "anyone with link" to named editors: Vivian
-- [ ] Merge pull request #1; tell Tani about the method change and file RM 7: Vivian
+- [x] Merge pull request #1 (done 12 Nov)
+- [ ] Tell Tani about the method change and file RM 7: Vivian
 
 ## Sources
 

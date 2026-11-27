@@ -476,7 +476,11 @@ def main():
             continue
         off2 = sum(1 for x, y in p if abs(x - y) == 2)
         ok = exact(p) >= 0.70 and off2 <= max(1, round(0.10 * len(p)))
-        print(f"{track[:3]+' '+item:10s} {len(p):4d} {exact(p):6.0%} {off2:5d} {mism:8d}  {'AI-assisted' if ok else 'HUMAN-SCORE'}")
+        # Method v1.2: judgment items (CC; PS, HR, MP for reviews) and every review-track score are
+        # always verified by a person, so "AI-assisted" never means auto-accept for them.
+        always_verify = track.lower().startswith("rev") or item in ("CC", "PS", "HR", "MP")
+        label = ("AI-assisted (always human-verified)" if always_verify else "AI-assisted") if ok else "HUMAN-SCORE"
+        print(f"{track[:3]+' '+item:10s} {len(p):4d} {exact(p):6.0%} {off2:5d} {mism:8d}  {label}")
 
     unclear = sum(1 for r in data if r["ai1"].strip().upper() == "UNCLEAR")
     filled = sum(1 for r in data if r["ai1"].strip())
