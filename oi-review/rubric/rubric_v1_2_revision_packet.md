@@ -25,7 +25,7 @@ These are inconsistencies between files or gaps the 8 Dec dry run of `run_ai.py`
 1. **SR has no NA path, but its anchor has one.** The anchor says NA for "grey literature that is not a literature synthesis (company pages, market reports)". The SR checks only allow Y/N/U, and the rule (here, in the workbook Checks tab and in `agreement.py`) has no NA branch. Two of the six review/grey validation sources are a company homepage (val. 9, FinalSpark) and a market report (val. 18, InsightAce), so both would score SR 0 instead of NA. Decide: add a gate check ("Is this source a literature synthesis?" Y/N, N gives NA) or drop the NA from the anchor. Either way the workbook formula and `agreement.py` must change together.
 2. **SR3 row carries the wrong rule text.** In both Check_Items (row for SR3) and `rubric_v1_2_checks.md`, the "Rule" cell of SR3 contains the CC verification sentence ("Scored directly by two AI models; a human verifies every CC score..."). It looks like a pasted-in-the-wrong-row error. Move it to the empirical CC row.
 3. **Empirical CC routing is described two ways.** Check_Items says "Two AI models; disagreements go to a human." Method v1.2 (main-corpus routing) says every judgment-item score is verified by a person. The method is stricter. Make Check_Items match it.
-4. **MP has two different anchors for 2.** Rubric_Anchors and Anchor_Revision: 2 = "clearly separated throughout". `rubric_v1_1.md`: 2 = "explicit labels or a table", prose only = 1. This is exactly pilot question 8 (Smirnova separates in prose). Pick one; the evaluation file found it moves a roadmap's score by 0.25.
+4. **MP has two different anchors for 2.** Rubric_Anchors and Anchor_Revision: 2 = "clearly separated throughout". `rubric_v1_1.md`: 2 = "explicit labels or a table", prose only = 1. This is exactly pilot question 8 (Smirnova separates in prose). Pick one; the v1.1 evaluation found it moves a roadmap's score by 0.25.
 5. **Pilot questions 2, 3 and 4 never made it into the check wording.**
    - Q2: noise added to a classifier is not robustness. RB1 doesn't say so.
    - Q3: cross-validating many trials from 3 organoids. UA2 asks about "sessions, recordings or electrodes", not trials inside a cross-validation split.
@@ -56,4 +56,4 @@ Expert_Review asks for relevance and clarity on 13 items and, for rule items, wh
 
 ## Timing risk
 
-The freeze needs (a) a human reviser, (b) 3 expert ratings and (c) the reviser's changes applied. As of 8 Dec only one expert (Macleod) has been asked and he has not replied; no reviser has been confirmed. Late December is a slow time to get expert replies, so if no second and third expert are asked by about 15 Dec, the 13 Jan freeze is unlikely. See the status note in `../README.md`.
+The freeze needs (a) a human reviser, (b) 3 expert ratings and (c) the reviser's changes applied. Late December is a slow time to get expert replies, so the 13 Jan freeze depends on expert ratings coming back in December.
