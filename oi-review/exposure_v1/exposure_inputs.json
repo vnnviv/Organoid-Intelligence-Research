@@ -8,11 +8,15 @@
   "reading_list": [
     {
       "name": "Khajehnejad",
-      "note": "per notes_v1_2.md, 12 Nov"
+      "note": "per notes_v1_2.md, 12 Nov; Notion reading note 7 (30 Oct)"
     },
     {
       "name": "Liu",
       "note": "per notes_v1_2.md, 12 Nov"
+    },
+    {
+      "name": "Smirnova",
+      "note": "Notion reading note 3 (17 Jul)"
     }
   ],
   "_reading_list_help": "Add every source on the group reading list or discussed at a sync since October. Unmatched or ambiguous names are reported as problems, never silently skipped.",
@@ -42,5 +46,13 @@
       "why": "Same company as Kagan et al. (DishBrain); only grey reserve left"
     }
   ],
-  "_locked_file_papers_source": "Confirmed 8 Dec 2026 from Drive file 'OI_AI_scores_validation_LOCKED' (AI-P1.0, scored 8 Nov): Khajehnejad 2025 (doi:10.34133/cbsystems.0336) and Liu 2025 Braille (arxiv:2508.20850)."
+  "_locked_file_papers_source": "Confirmed 8 Dec 2026 from Drive file 'OI_AI_scores_validation_LOCKED' (AI-P1.0, scored 8 Nov): Khajehnejad 2025 (doi:10.34133/cbsystems.0336) and Liu 2025 Braille (arxiv:2508.20850).",
+  "_reading_list_source": "Checked 8 Dec 2026 against the Decoded Brain Notion initiative page (Notes tab: reading notes 1-7, 11/1 meeting notes). Notes 1, 2, 4, 5 and 6 are not in the 41 included sources, so they cannot be exposed validation sources; they are listed in reading_list_not_in_corpus for the record.",
+  "reading_list_not_in_corpus": [
+    "1. Brain organoids and organoid intelligence from ethical, legal, and social points of view (Context C3 #1, not scored)",
+    "2. Potential ethical problems with human cerebral organoids: Consciousness and moral status of future brains in a dish (not in search results)",
+    "4. The Promise and Potential of Brain Organoids (Maybe #1, not in included set)",
+    "5. Bioethics and the argumentative legacy of atrocities in medical history (not in search results)",
+    "6. Excuses, excuses: moral agency and the professional identity of AI developers, Griffin et al. 2025 (not in search results)"
+  ]
 }
