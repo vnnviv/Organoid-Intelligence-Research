@@ -1,6 +1,6 @@
 # Rigor Review of Organoid Intelligence Research
 
-Working files for a critical review of how rigorous organoid intelligence (OI) and biocomputing research is. A separate Pong replication tests one paper's claim directly: see [pong-replication/](pong-replication/README.md).
+Working files for a critical review of how rigorous organoid intelligence (OI) and biocomputing research is. 
 
 ## Overview
 
