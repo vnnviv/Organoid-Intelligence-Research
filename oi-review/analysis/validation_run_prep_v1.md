@@ -44,7 +44,7 @@ Not changed: there is no dated snapshot ID for current Claude models (the ID `cl
 `validation_sources_v1.csv` lists the 20 sources after the provisional replacements (8 → 22, 10 → 23, 14 → 25, 17 → 26), with the text-file path `run_ai.py` expects. For each source:
 
 1. Get the version of record (preprint only if there's no published version). Six of the 20 are preprints with DOIs or arXiv IDs; check each for a published version first, since protocol says score the version of record.
-2. Make a `.txt` (e.g. `pdftotext -layout paper.pdf texts/valNN_....txt`). Check it has the methods and figure legends, not just the abstract.
+2. Make a `.txt` with plain `pdftotext paper.pdf texts/valNN_....txt` (no `-layout`: on 8 Dec, `-layout` padded val. 16 and 20 past the 180,000-character cut in `run_ai.py`, so the model would have lost part of the methods; without it every collected text is under 170,000). Check it has the methods and figure legends, not just the abstract.
 3. Fill "Version used", "Date text frozen" and the SHA-256 (`certutil -hashfile file SHA256` on Windows) in the CSV. Give Tani and Gabe the same PDF.
 4. Grey sources: val. 9 (FinalSpark homepage) changes over time, so everyone must score the same archived snapshot. The Wayback Machine has one from 23 Oct 2026 (`web.archive.org/web/20261023025941/https://finalspark.com/`). Val. 18 (InsightAce market report) may be a paid report; confirm what text the team actually has. If it's only a sales summary, it may fail inclusion rule I3, and that should be settled before registration, not on scoring day.
 5. `texts/` stays out of git (copyright).

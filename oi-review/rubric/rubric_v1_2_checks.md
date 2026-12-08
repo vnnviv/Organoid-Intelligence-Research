@@ -1,6 +1,6 @@
 # Rubric v1.2 draft: fact checks and judgment items
 
-Status: draft, 2026-11-08. Not frozen. A human rewrite of the checks and the expert content-validity ratings (Expert_Review tab) come before the freeze. The checks were drafted with AI help, so they need that human revision.
+Status: draft, 2026-11-08. Not frozen. Clerical fix 8 Dec 2026: the CC routing sentence had been pasted into the SR3 row; it is now in the empirical CC row, which also brings CC in line with method v1.2 (every CC score is checked by a person). No question, answer or rule wording changed. See `data_fixes_v1.md`. A human rewrite of the checks and the expert content-validity ratings (Expert_Review tab) come before the freeze. The checks were drafted with AI help, so they need that human revision.
 
 Rule items are answered as factual checks; a fixed rule turns the answers into the 0/1/2 score, so nobody makes the 0/1/2 call directly. The same rule is in the workbook (Checks tab) and in `analysis/agreement.py --score`, and the two were checked against each other on edge cases. Judgment items keep the anchors in `rubric_v1_1.md`. `U` means not reported or cannot tell, and counts as not-Y.
 
@@ -26,10 +26,10 @@ Rule items are answered as factual checks; a fixed rule turns the answers into t
 | TR | Empirical | Rule | TR2 | Are stimulation and recording parameters reported (e.g. amplitude, frequency, sampling rate)? | Y / N / U |  |
 | TR | Empirical | Rule | TR3 | Is the data publicly available (repository, accession or supplement)? 'request' = on request only | Y / N / request |  |
 | TR | Empirical | Rule | TR4 | Is the code publicly available? 'request' = on request only | Y / N / request |  |
-| CC | Empirical | Judgment | - | Use the CC anchors on Rubric_Anchors, after logging claims on Claims. | 0 / 1 / 2 | Scored directly. Two AI models; disagreements go to a human. |
+| CC | Empirical | Judgment | - | Use the CC anchors on Rubric_Anchors, after logging claims on Claims. | 0 / 1 / 2 | Scored directly by two AI models; a human verifies every CC score at its cited location (CC is never auto-accepted). Model disagreements are marked for closer reading. |
 | SR | Review | Rule | SR1 | Are the databases or sources searched named? | Y / N / U | 2 if all three = Y, 1 if one or two = Y, 0 if none. |
 | SR | Review | Rule | SR2 | Are search terms reported? | Y / N / U |  |
-| SR | Review | Rule | SR3 | Are inclusion or selection criteria reported? | Y / N / U | Scored directly by two AI models; a human verifies every CC score at its cited location (CC is never auto-accepted). Model disagreements are marked for closer reading. |
+| SR | Review | Rule | SR3 | Are inclusion or selection criteria reported? | Y / N / U |  |
 | PS | Review | Judgment | - | Use the PS anchors (needs checking the cited primary source). | 0 / 1 / 2 / NA | Scored directly. AI assists; a human checks every score (6 review sources is too few to validate). |
 | HR | Review | Judgment | - | Use the HR anchors. | 0 / 1 / 2 / NA | As PS. |
 | MP | Review | Judgment | - | Use the MP anchors. | 0 / 1 / 2 / NA | As PS. |
