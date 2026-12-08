@@ -1,6 +1,6 @@
 # Rubric v1.1 (draft, Nov 1)
 
-This is v1 with the changes from the AI pilot built in. It is not frozen. The workbook still uses v1. Freeze this after the blind human pilot. See [the evaluation](rubric_v1_1_evaluation.md) for which changes are worth keeping.
+This is v1 with the changes from the AI pilot built in. It is not frozen. The workbook still uses v1. Freeze this after the blind human pilot.
 
 ## Rules for all items
 
