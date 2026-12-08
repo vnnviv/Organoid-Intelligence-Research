@@ -2,7 +2,7 @@
 
 Target: full draft 16 Apr 2027, submission and preprint 28 May 2027 (draft plan, not yet agreed by the team). This is a skeleton: headings, what each part must say, and where the content already lives. Most of the Methods can be written now from the registration draft; the Results can only be filled after the validation (16 Feb) and main-corpus scoring.
 
-**Reporting guideline (decide before writing).** The critique (`../rubric/rubric_v1_1_critique.md`, row 16) left PRISMA 2020 vs PRISMA-ScR open. My suggestion: PRISMA 2020 for the review, because we appraise every source with a tool (PRISMA-ScR assumes appraisal is optional), with a table of items that don't apply; GRRAS for the rater study; and check whether RAISE (guidance on AI in evidence synthesis) is the right citation for the AI part. Write the Methods in the same order as the registration so a reviewer can compare them.
+**Reporting guideline (decide before writing).** PRISMA 2020 vs PRISMA-ScR is still open. My suggestion: PRISMA 2020 for the review, because we appraise every source with a tool (PRISMA-ScR assumes appraisal is optional), with a table of items that don't apply; GRRAS for the rater study; and check whether RAISE (guidance on AI in evidence synthesis) is the right citation for the AI part. Write the Methods in the same order as the registration so a reviewer can compare them.
 
 ## Methods
 
