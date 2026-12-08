@@ -130,17 +130,30 @@ def build_prompt(check_items, anchors, version):
 
 
 # ------------------------------------------------------------------ model calls
-def call_anthropic(model, system, user, temperature, max_tokens):
+# Older Claude models accept sampling settings. Current ones (Opus 4.7 and later, Sonnet 5+, Haiku 5+,
+# Fable, Mythos) reject temperature with a 400 and run with thinking on, so for those we send an
+# explicit effort level instead and log that temperature was not sent.
+ANTHROPIC_SAMPLING_OK = ("claude-3", "claude-sonnet-4-5", "claude-sonnet-4-6", "claude-opus-4-1", "claude-opus-4-5",
+                         "claude-opus-4-6", "claude-haiku-4", "claude-sonnet-4-2", "claude-opus-4-2")
+
+
+def call_anthropic(model, system, user, temperature, max_tokens, effort="high"):
     key = os.environ.get("ANTHROPIC_API_KEY") or sys.exit("Set ANTHROPIC_API_KEY first.")
-    body = {"model": model, "max_tokens": max_tokens, "temperature": temperature, "system": system,
+    body = {"model": model, "max_tokens": max_tokens, "system": system,
             "messages": [{"role": "user", "content": user}]}
+    if model.lower().startswith(ANTHROPIC_SAMPLING_OK):
+        body["temperature"] = temperature
+    else:
+        body["output_config"] = {"effort": effort}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
-    r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+    r = json.loads(urllib.request.urlopen(req, timeout=600).read())
     text = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
     return text, {"response_id": r.get("id"), "model_reported": r.get("model"), "usage": r.get("usage"),
-                  "stop_reason": r.get("stop_reason")}
+                  "stop_reason": r.get("stop_reason"), "stop_details": r.get("stop_details"),
+                  "temperature_sent": body.get("temperature", "not sent (model rejects it)"),
+                  "effort_sent": body.get("output_config", {}).get("effort", "not sent")}
 
 
 def call_openai(model, system, user, temperature, max_tokens):
@@ -225,7 +238,11 @@ def cmd_score(a):
     checks_out, judg_out, failures = [], [], []
     for i, r in enumerate(rows):
         track = "Review" if r["Track"].strip().lower().startswith("rev") else "Empirical"
-        text = open(r["Text file"], encoding="utf-8", errors="replace").read()
+        try:
+            text = open(r["Text file"], encoding="utf-8", errors="replace").read()
+        except OSError as e:
+            failures.append((r["Paper ID"], f"cannot read text file: {e}"))
+            continue
         if len(text) < 2000:
             failures.append((r["Paper ID"], f"text file only {len(text)} characters; full text needed"))
             continue
@@ -236,6 +253,8 @@ def cmd_score(a):
             try:
                 if a.provider == "mock":
                     reply, meta = call_mock(a.model, prompt, user, a.temperature, a.max_tokens, spec, track, i)
+                elif a.provider == "anthropic":
+                    reply, meta = call_anthropic(a.model, prompt, user, a.temperature, a.max_tokens, a.effort)
                 else:
                     reply, meta = caller(a.model, prompt, user, a.temperature, a.max_tokens)
                 parsed, err = parse_reply(reply, track, spec)
@@ -277,7 +296,11 @@ def cmd_score(a):
     summary = {"run_date_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "provider": a.provider,
                "model_requested": a.model, "rater_label": a.rater, "temperature_requested": a.temperature,
                "temperature_note": ("OpenAI reasoning models: temperature not sent; see temperature_sent in calls.jsonl"
-                                    if a.provider == "openai" and a.model.lower().startswith(("o1", "o3", "o4", "gpt-5")) else ""),
+                                    if a.provider == "openai" and a.model.lower().startswith(("o1", "o3", "o4", "gpt-5"))
+                                    else "Claude model rejects temperature: not sent, effort sent instead; see calls.jsonl"
+                                    if a.provider == "anthropic" and not a.model.lower().startswith(ANTHROPIC_SAMPLING_OK)
+                                    else ""),
+               "effort_requested": a.effort if a.provider == "anthropic" else "",
                "max_tokens": a.max_tokens, "max_chars": a.max_chars, "prompt_file": os.path.basename(a.prompt),
                "prompt_sha256": sha, "sources": len(rows), "scored": len(checks_out),
                "failed": [{"paper_id": p, "reason": e} for p, e in failures]}
@@ -298,11 +321,14 @@ def main():
     s.add_argument("--sources", required=True)
     s.add_argument("--prompt", required=True)
     s.add_argument("--provider", choices=["anthropic", "openai", "mock"], required=True)
-    s.add_argument("--model", required=True, help="exact, dated model id; record it in the Methods")
+    s.add_argument("--model", required=True, help="exact model id (dated where the provider offers one); record it in the Methods")
     s.add_argument("--rater", required=True, choices=["AI model 1", "AI model 2"])
     s.add_argument("--out", required=True)
     s.add_argument("--temperature", type=float, default=0.0)
-    s.add_argument("--max-tokens", type=int, default=4000)
+    s.add_argument("--max-tokens", type=int, default=16000,
+                   help="thinking tokens count against this on current models; 16000 leaves room for the JSON")
+    s.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"],
+                   help="Anthropic models that reject temperature: effort level sent instead (record it)")
     s.add_argument("--max-chars", type=int, default=180000, help="longer texts are cut and the cut is logged")
     s.add_argument("--retries", type=int, default=2)
     s.add_argument("--pause", type=float, default=1.0)

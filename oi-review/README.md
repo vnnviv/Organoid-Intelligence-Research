@@ -11,6 +11,10 @@ Start here. The table shows which version of each part is current. Older version
 | Exposure rule | [exposure_v1/exposure_rule_v1.md](exposure_v1/exposure_rule_v1.md) | Draft. Inputs **unconfirmed**; replacements provisional | none |
 | Search protocol | [search/search_protocol_v1.md](search/search_protocol_v1.md) | Its scoring-plan section is superseded by method v1.2 | none |
 | AI prompt | AI-P1.1 (built by `analysis/run_ai.py build-prompt`) | Not written. AI-P1.0 retired | AI-P1.0 (workbook AI_Prompt tab) |
+| OSF registration | [registration/osf_registration_draft_v1.md](registration/osf_registration_draft_v1.md) | Draft, pre-filled 8 Dec. Not submitted. Needs team decisions and the frozen rubric | none |
+| Rubric revision packet | [rubric/rubric_v1_2_revision_packet.md](rubric/rubric_v1_2_revision_packet.md) | 8 Dec. Problems and decisions for the human rewrite; no new anchor wording on purpose (audit C2) | none |
+| AI validation run | [analysis/validation_run_prep_v1.md](analysis/validation_run_prep_v1.md), [analysis/validation_sources_v1.csv](analysis/validation_sources_v1.csv) | 8 Dec. Dry-run with a mock model passed; run-day steps; source list after provisional replacements | none |
+| Manuscript | [manuscript/outline_v1.md](manuscript/outline_v1.md) | 8 Dec. Methods and Results skeleton | none |
 | Workbook snapshot | [workbook/OI_scoring_workbook_v1_2_2026-11-09.xlsx](workbook/OI_scoring_workbook_v1_2_2026-11-09.xlsx) | Snapshot. The live sheet in Drive is the source of truth | none |
 
 ## Version history
@@ -24,19 +28,47 @@ Start here. The table shows which version of each part is current. Older version
 
 ## Next steps
 
-The rubric freeze is the blocker: nothing downstream can start until the first two items are done.
+Updated 8 Dec 2026. Dates are from the draft plan (not yet agreed by the team): rubric freeze 13 Jan, OSF 15 Jan, AI validation result 16 Feb, full draft 16 Apr, submission and preprint 28 May 2027.
 
-- [ ] Rewrite anchors and checks (Anchor_Revision, Check_Items): Margaret or an instructor
-- [ ] Recruit 3 outside experts and collect Expert_Review ratings: Vivian
-- [ ] Write and freeze prompt AI-P1.1: Vivian (the scripted runner `analysis/run_ai.py` exists; test it against a real model)
-- [ ] Run Search_Log S1-S8 (S1 and S5 pilot runs done 12 Nov); second screener on 20% plus Maybes: Tani
-- [ ] Apply the exposure rule: confirm `exposure_v1/exposure_inputs.json`, get rater statements (Part A), re-run the audit, update the Protocol, Validation and Checks tabs ([workbook_changes_v1.md](exposure_v1/workbook_changes_v1.md)), and add the OSF section: Vivian, Tani and Gabe
-- [ ] Team decisions before registration: indirect exposure, grey-for-grey replacement, the off-by-2 rule in `agreement.py` (see [notes_v1_2_1.md](notes/notes_v1_2_1.md))
-- [ ] Register Protocol, rubric v1.2 and analysis plan on OSF, including the prior-exposure section: team
-- [ ] Rater statement Part B on scoring day, then blind scoring of the 20 validation sources: Tani and Gabe
-- [ ] Two AI runs, paste last, run agreement.py: Vivian
-- [ ] Change workbook sharing from "anyone with link" to named editors: Vivian
-- [x] Merge pull request #1 (done 12 Nov)
+The rubric freeze is still the blocker: nothing downstream can start until the first three items are done.
+
+**Rubric freeze (13 Jan)**
+- [ ] Rewrite checks and the 5 judgment anchors (Anchor_Revision, Check_Items), using the [revision packet](rubric/rubric_v1_2_revision_packet.md): reviser not yet confirmed (Margaret, an instructor, or Tani)
+- [ ] Settle decisions D1-D8 in the revision packet, including the SR-on-grey-sources gap and the off-by-2 rule: team
+- [ ] 3 outside experts rate items and checks (Expert_Review): Macleod asked 20 Nov, follow-up sent 8 Dec, no reply yet; experts 2 and 3 not yet asked: Vivian
+- [ ] Check the Item_Evidence references (column F is all N): Vivian
+- [ ] Build and freeze prompt AI-P1.1 with `run_ai.py build-prompt`; record its hash: Vivian
+
+**Exposure rule and registration (15 Jan)**
+- [x] Locked AI-P1.0 papers confirmed: Khajehnejad 2025, Liu 2025 Braille (8 Dec, PR #3)
+- [x] Group reading list added from Notion (8 Dec, PR #4: Smirnova added, set unchanged)
+- [ ] Rater statements Part A from Tani and Gabe (on hold), then mark `exposure_inputs.json` confirmed and re-run the audit
+- [ ] Team decisions: indirect exposure, grey-for-grey replacement (4 Dec brief recommends "exclude none" plus a sensitivity analysis, and no grey-for-grey sub-rule)
+- [ ] Update Protocol rows 19, 22, 26, 27 and the Validation and Checks tabs ([workbook_changes_v1.md](exposure_v1/workbook_changes_v1.md))
+- [ ] Confirm the InsightAce report (val. 18) meets inclusion rule I3 with the text we actually have
+- [ ] Fill the remaining [TEAM] and [CONFIRM] markers in the [OSF draft](registration/osf_registration_draft_v1.md) and register: team
+- [ ] Change workbook sharing from "anyone with link" to named editors (both scoring workbooks still public as of 8 Dec): Vivian
+
+**AI validation (16 Feb)**
+- [x] Dry run of `run_ai.py` and `agreement.py` with a mock model (8 Dec)
+- [x] `run_ai.py` fixed for current Claude models: no temperature, explicit effort, higher token limit (8 Dec)
+- [ ] Collect and freeze the 20 full texts ([validation_sources_v1.csv](analysis/validation_sources_v1.csv)); archive the FinalSpark snapshot: Vivian
+- [ ] Pick model 2 (different provider); smoke-test both real models on one source: Vivian
+- [ ] Two AI runs, outputs kept private: Vivian
+- [ ] Rater statement Part B, then blind scoring of the 20 sources and consensus: Tani and Gabe (about 15-20 h each, late January)
+- [ ] Paste AI rows last, run `agreement.py`: Vivian
+
+**Search and main corpus**
+- [ ] Choose the S1 string; run S2-S4 and S6-S8; screen the 1,685 new records; second screener on 20% plus Maybes: Tani
+- [ ] Main-corpus AI scoring, verification and 15-20% blind audit (after validation)
+
+**Manuscript (16 Apr draft)**
+- [ ] Pick PRISMA 2020 vs PRISMA-ScR ([outline](manuscript/outline_v1.md))
+- [ ] Draft Methods M1, M2, M6-M8, M10-M11 (can start now)
+
+**Housekeeping**
+- [x] Merge pull requests #1, #2 (12 Nov) and #3 (8 Dec)
+- [ ] Merge pull request #4 (reading list)
 - [ ] Tell Tani about the method change and file RM 7: Vivian
 
 ## Running the scripts

@@ -2,3 +2,7 @@
 data/
 results/
 __pycache__/
+
+# OI validation run: full texts (copyright) and AI outputs (must stay hidden from raters until consensus)
+oi-review/analysis/texts/
+oi-review/analysis/run_*/
