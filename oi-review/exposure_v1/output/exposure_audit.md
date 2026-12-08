@@ -8,8 +8,8 @@ Inputs: exposure_inputs.json (status: UNCONFIRMED - prefilled from notes_v1_2.md
 
 | Val. # | Source | Track | Why |
 |---|---|---|---|
-| 8 | Khajehnejad et al. Dynamic network plasticity and sample efficiency in biological neural cultures: comparison with deep RL, Cyborg Bionic Syst | Empirical | E1: 9 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Khajehnejad et al. DishBrain vs deep RL sample efficiency); E3: cited in the anchor questions of pilot_findings.md as Khajehnejad; E4: reading list/discussed (Khajehnejad) per notes_v1_2.md, 12 Nov; E5: target of or comparator in the team's Pong replication |
-| 10 | Encoding tactile stimuli for Braille recognition with organoids | Empirical | E1: 9 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Liu et al. Encoding tactile stimuli for Braille recognition with organoids); E3: cited in the anchor questions of pilot_findings.md as Braille; E4: reading list/discussed (Liu) per notes_v1_2.md, 12 Nov |
+| 8 | Khajehnejad et al. Dynamic network plasticity and sample efficiency in biological neural cultures: comparison with deep RL, Cyborg Bionic Syst | Empirical | E1: 9 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Khajehnejad et al. DishBrain vs deep RL sample efficiency); E2: in locked AI-P1.0 file (Khajehnejad); E3: cited in the anchor questions of pilot_findings.md as Khajehnejad; E4: reading list/discussed (Khajehnejad) per notes_v1_2.md, 12 Nov; E5: target of or comparator in the team's Pong replication |
+| 10 | Encoding tactile stimuli for Braille recognition with organoids | Empirical | E1: 9 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Liu et al. Encoding tactile stimuli for Braille recognition with organoids); E2: in locked AI-P1.0 file (Liu); E3: cited in the anchor questions of pilot_findings.md as Braille; E4: reading list/discussed (Liu) per notes_v1_2.md, 12 Nov |
 | 14 | Kagan et al. In vitro neurons learn and exhibit sentience when embodied in a simulated game-world (DishBrain), Neuron | Empirical | E1: 6 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Kagan et al. DishBrain, Neuron 2022); E5: target of or comparator in the team's Pong replication |
 | 17 | Jordan et al. Open and remotely accessible Neuroplatform for research in wetware computing (FinalSpark), Front AI | Empirical | E1: 9 AI item scores in public pilot_scores_ai.csv, committed 1 Nov 2026 (Jordan et al. FinalSpark Neuroplatform); E3: cited in the anchor questions of pilot_findings.md as Jordan |
 
@@ -61,8 +61,8 @@ Track split: original 14 empirical / 6 review-grey; after replacement 14 / 6.
 | Source | Why it might count |
 |---|---|
 | Validation 9: FinalSpark homepage | Same company as Jordan et al. (FinalSpark Neuroplatform), which has public AI scores and was cited in the anchor questions |
-| Validation 11: Critical dynamics ... embodied in vitro neuronal networks (Nat Commun 2023) | Reported to be from the Cortical Labs / DishBrain group (Kagan); check authorship |
-| Validation 12: The technology, opportunities, and challenges of SBI (Biotechnol Adv) | Reported to be by Kagan and colleagues (Cortical Labs); check authorship |
+| Validation 11: Critical dynamics ... embodied in vitro neuronal networks (Nat Commun 2023) | Cortical Labs / DishBrain group: Habibollahi, Kagan et al. 2023 Nat Commun (authorship confirmed 4 Dec 2026) |
+| Validation 12: The technology, opportunities, and challenges of SBI (Biotechnol Adv) | Cortical Labs: Kagan, Gyngell et al. 2023 Biotechnol Adv (authorship confirmed 4 Dec 2026) |
 | Reserve 30: Cortical Labs CL1 product page | Same company as Kagan et al. (DishBrain); only grey reserve left |
 
 ## Problems found by the script

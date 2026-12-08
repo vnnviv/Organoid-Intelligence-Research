@@ -1,10 +1,19 @@
 {
   "status": "UNCONFIRMED - prefilled from notes_v1_2.md (12 Nov addendum); Vivian to confirm before registration",
-  "locked_file_papers": [],
+  "locked_file_papers": [
+    "Khajehnejad",
+    "Liu"
+  ],
   "_locked_file_papers_help": "Vivian: add the two papers scored under AI-P1.0 in the private locked file (full title, 'Surname' for 'X et al.' titles, or an alias below). Protocol row 25 says they will be re-scored, so they are corpus sources and may be in the validation set.",
   "reading_list": [
-    {"name": "Khajehnejad", "note": "per notes_v1_2.md, 12 Nov"},
-    {"name": "Liu", "note": "per notes_v1_2.md, 12 Nov"}
+    {
+      "name": "Khajehnejad",
+      "note": "per notes_v1_2.md, 12 Nov"
+    },
+    {
+      "name": "Liu",
+      "note": "per notes_v1_2.md, 12 Nov"
+    }
   ],
   "_reading_list_help": "Add every source on the group reading list or discussed at a sync since October. Unmatched or ambiguous names are reported as problems, never silently skipped.",
   "rater_attestations": [],
@@ -16,9 +25,22 @@
     "Cai": "Cai et al. Brain organoid reservoir computing for artificial intelligence (Brainoware), Nat Electron"
   },
   "indirect_candidates": [
-    {"name": "Validation 9: FinalSpark homepage", "why": "Same company as Jordan et al. (FinalSpark Neuroplatform), which has public AI scores and was cited in the anchor questions"},
-    {"name": "Validation 11: Critical dynamics ... embodied in vitro neuronal networks (Nat Commun 2023)", "why": "Reported to be from the Cortical Labs / DishBrain group (Kagan); check authorship"},
-    {"name": "Validation 12: The technology, opportunities, and challenges of SBI (Biotechnol Adv)", "why": "Reported to be by Kagan and colleagues (Cortical Labs); check authorship"},
-    {"name": "Reserve 30: Cortical Labs CL1 product page", "why": "Same company as Kagan et al. (DishBrain); only grey reserve left"}
-  ]
+    {
+      "name": "Validation 9: FinalSpark homepage",
+      "why": "Same company as Jordan et al. (FinalSpark Neuroplatform), which has public AI scores and was cited in the anchor questions"
+    },
+    {
+      "name": "Validation 11: Critical dynamics ... embodied in vitro neuronal networks (Nat Commun 2023)",
+      "why": "Cortical Labs / DishBrain group: Habibollahi, Kagan et al. 2023 Nat Commun (authorship confirmed 4 Dec 2026)"
+    },
+    {
+      "name": "Validation 12: The technology, opportunities, and challenges of SBI (Biotechnol Adv)",
+      "why": "Cortical Labs: Kagan, Gyngell et al. 2023 Biotechnol Adv (authorship confirmed 4 Dec 2026)"
+    },
+    {
+      "name": "Reserve 30: Cortical Labs CL1 product page",
+      "why": "Same company as Kagan et al. (DishBrain); only grey reserve left"
+    }
+  ],
+  "_locked_file_papers_source": "Confirmed 8 Dec 2026 from Drive file 'OI_AI_scores_validation_LOCKED' (AI-P1.0, scored 8 Nov): Khajehnejad 2025 (doi:10.34133/cbsystems.0336) and Liu 2025 Braille (arxiv:2508.20850)."
 }
