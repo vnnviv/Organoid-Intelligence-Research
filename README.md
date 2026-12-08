@@ -11,9 +11,9 @@ OI claims that living neurons can compute or learn, sometimes more efficiently t
 - Do reviews and company pages keep the original authors' caveats, or drop them?
 - Has anyone outside the original team reproduced the result?
 
-## Where it stands (27 Nov 2026)
+## Where it stands (8 Dec 2026)
 
-Method: LLM-assisted rigor appraisal, validated against blind human raters. Details in [method_v1_2.md](oi-review/method/method_v1_2.md).
+Method: LLM-assisted rigor appraisal, validated against blind human raters. Details in [method_v1_2.md](oi-review/method/method_v1_2.md). The live checklist with dates is in [oi-review/README.md](oi-review/README.md#next-steps). Since 27 Nov: the exposure inputs are confirmed except the rater statements; drafts of the OSF registration, a rubric revision packet, a manuscript outline and an AI-run guide are in the repo; `run_ai.py` now works with current Claude models (dry run only).
 
 Done:
 - Rubric v1.1 (review-track items, tighter NA rule) and a v1.2 draft that splits items into factual checks scored by a fixed rule and judgment items with anchors ([rubric_v1_2_checks.md](oi-review/rubric/rubric_v1_2_checks.md)).
@@ -24,7 +24,7 @@ Done:
 Not done:
 - Human revision of the anchors and checks, and ratings from 3 outside experts. Then freeze v1.2.
 - Choosing the S1 string; Scopus or Web of Science; S2-S4 and S6-S8 (S1 and S5 were run on 12 Nov as a pilot); screening the 1,685 records; second screener on 20%; citation chaining.
-- Applying the validation-set exposure rule (`oi-review/exposure_v1/`, draft): confirm the inputs, get rater exposure statements, re-run the audit, and record the final 20 sources in the Protocol. All of this before registration.
+- Applying the validation-set exposure rule (`oi-review/exposure_v1/`, draft): get rater exposure statements (the other inputs were confirmed 8 Dec), re-run the audit, and record the final 20 sources in the Protocol. All of this before registration.
 - Blind human scoring of the 20 validation sources (Tani and Gabe) and the two AI runs.
 - OSF pre-registration, before any validation scores exist.
 
@@ -47,6 +47,8 @@ oi-review/                 the rigor review (start at oi-review/README.md)
   search/                  search_protocol_v1, review_sources, search scripts and run log
   analysis/                agreement.py, run_ai.py, synthetic test_data/
   exposure_v1/             validation-set exposure rule v1 (draft): audit script, inputs, output, OSF text
+  registration/            OSF registration draft (Generalized Systematic Review form)
+  manuscript/              manuscript outline
   pilot_v1/                AI pilot of rubric v1 (1 Nov). Raters: do not open before scoring
   workbook/                dated snapshot of the live Google Sheets workbook
   notes/                   notes_v1_2, notes_v1_2_1: what changed in each version
