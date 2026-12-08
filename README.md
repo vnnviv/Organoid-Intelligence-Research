@@ -4,7 +4,7 @@ Working files for a critical review of how rigorous organoid intelligence (OI) a
 
 ## Overview
 
-OI claims that living neurons can compute or learn, sometimes more efficiently than AI. Our group first planned an argumentative paper. About a month ago we changed it to a metascience review: instead of arguing for or against OI, we check how well the field's claims are supported. The questions are:
+OI claims that living neurons can compute or learn, sometimes more efficiently than AI. A metascience review: instead of arguing for or against OI, we check how well the field's claims are supported. The questions are:
 
 - Does each claim match the system that was actually tested (2D cultures vs organoids, whole brain vs organoid)?
 - Are the controls, statistics and comparisons to AI fair?
