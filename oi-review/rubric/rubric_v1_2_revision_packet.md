@@ -1,6 +1,8 @@
 # Rubric v1.2: revision packet for the human rewrite (draft, 8 Dec 2026)
 
-For whoever does the Anchor_Revision and Check_Items rewrite before the freeze (target 13 Jan 2027).
+For whoever does the Anchor_Revision and Check_Items rewrite before the freeze (target was 13 Jan 2027).
+
+*Date note, 2 Jan 2027: the January-May dates in this file come from the 4 Dec plan, which is dropped. Current proposed dates (not yet agreed by the whole team) are in [../README.md](../README.md#next-steps).*
 
 ## Why this packet has no new wording in it
 

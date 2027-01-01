@@ -11,13 +11,13 @@ OI claims that living neurons can compute or learn, sometimes more efficiently t
 - Do reviews and company pages keep the original authors' caveats, or drop them?
 - Has anyone outside the original team reproduced the result?
 
-## Where it stands (Dec 2026)
+## Where it stands (Jan 2027)
 
-Method: LLM-assisted rigor appraisal, validated against blind human raters ([method_v1_2.md](oi-review/method/method_v1_2.md)). The rubric v1.2 draft splits items into factual checks scored by a fixed rule and judgment items with anchors ([rubric_v1_2_checks.md](oi-review/rubric/rubric_v1_2_checks.md)). It is being revised and rated by outside experts before it is frozen. Current files and next steps are in [oi-review/README.md](oi-review/README.md).
+Method: LLM-assisted rigor appraisal, validated against blind human raters ([method_v1_2.md](oi-review/method/method_v1_2.md)). The rubric v1.2 draft splits items into factual checks scored by a fixed rule and judgment items with anchors ([rubric_v1_2_checks.md](oi-review/rubric/rubric_v1_2_checks.md)). It is being revised after feedback from outside experts. A restructured v2 is proposed but not yet agreed by the whole team, and nothing is frozen. The freeze is proposed for 19 March 2027 at the earliest. Current files and next steps are in [oi-review/README.md](oi-review/README.md).
 
 ## Plan
 
-1. Revise the rubric, get expert content-validity ratings, and freeze rubric v1.2.
+1. Revise the rubric (v2 proposed), get expert content-validity ratings, train raters, pilot it, and freeze it.
 2. Pre-register on OSF.
 3. Two AI models and two blind human raters score a 20-source validation set. `agreement.py` decides whether the AI is acceptable (non-inferiority margin of 0.15 on weighted kappa, paper-level bootstrap).
 4. Main corpus: factual-check scores are auto-accepted only when both models agree and validation supports that item; everything else is checked by a person, plus a 15-20% blind audit.
@@ -32,7 +32,7 @@ oi-review/                 the rigor review (start at oi-review/README.md)
   method/                  method_v1_2.md: validation design, acceptance and routing rules
   rubric/                  rubric_v1_1 (judgment anchors), rubric_v1_2_checks, revision packet, data fixes
   search/                  search_protocol_v1, review_sources, search scripts and run log
-  analysis/                agreement.py, run_ai.py, synthetic test_data/
+  analysis/                agreement.py and its tests, run_ai.py, synthetic test_data/, simulations/
   exposure_v1/             validation-set exposure rule v1 (draft): audit script, inputs, output, OSF text
   registration/            OSF registration draft (Generalized Systematic Review form)
   manuscript/              outline and Methods draft

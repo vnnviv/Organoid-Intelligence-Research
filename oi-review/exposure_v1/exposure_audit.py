@@ -11,7 +11,7 @@ Needs openpyxl to read the workbook (pip install openpyxl). Without it, pass
 --validation-csv Validation.csv (downloaded tab) and --reserves "id1;id2;...".
 
 Exposure rule (a source is EXPOSED if any one holds):
-  E1  it has AI scores in oi-review/pilot_v1/pilot_scores_ai.csv (committed 1 Nov 2026, c7b725b)
+  E1  it has AI scores in oi-review/pilot_v1/pilot_scores_ai.csv (committed 1 Nov 2026, 07fba45)
   E2  it is one of the papers in the locked AI-P1.0 file (list in exposure_inputs.json)
   E3  it is cited in the anchor questions of oi-review/pilot_v1/pilot_findings.md
       ("Where the anchors are unclear"), i.e. it was used to develop the rubric
