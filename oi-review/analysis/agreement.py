@@ -28,6 +28,19 @@ What it reports (all pre-registered; do not change after seeing data):
       (AI-assisted only if >= 70% exact agreement and off-by-2 on <= 10% of sources)
 
 Only rows where both raters gave 0, 1 or 2 count; NA and UNCLEAR are counted separately.
+
+PROPOSED, NOT YET AGREED BY THE TEAM (added 2 Jan 2027, before any validation scores exist).
+The primary test drops every row where the AI answers NA or UNCLEAR, so an AI that skips the
+items it would get wrong can pass. The last block of the output adds three checks. They do not
+change any number above them:
+    P1  repeat the primary test with NA and UNCLEAR counted as answers: 0 apart if both raters
+        give the same answer, 2 apart (maximum) between a score and a non-answer or between NA
+        and UNCLEAR. The AI would have to pass both versions.
+    P2  the 95% CI of mean human-AI kappa has to sit above 0, so a guessing AI cannot pass just
+        because the two humans also disagree.
+    P3  warn if human-human kappa is under 0.2: the humans are then too noisy a yardstick.
+Simulation behind these: simulations/README.md. If the team agrees, write them into the
+registration (GSRRF-57) before registering; if not, delete this block.
 Standard library only (no installs needed).
 """
 import csv
@@ -55,6 +68,41 @@ def wkappa(pairs):
     pa = [sum(1 for a, _ in pairs if a == k) / n for k in CATS]
     pb = [sum(1 for _, b in pairs if b == k) / n for k in CATS]
     de = sum(pa[i] * pb[j] * abs(i - j) for i in CATS for j in CATS)
+    if de == 0:
+        return None
+    return 1 - do / de
+
+
+ANSWERS = (0, 1, 2, "NA", "UNCLEAR")
+HH_FLOOR = 0.2   # proposed floor for human-human kappa (P3)
+
+
+def answer(x):
+    """0/1/2, 'NA' or 'UNCLEAR'; None if the cell is blank. Other text counts as UNCLEAR."""
+    v = num(x)
+    if v is not None:
+        return v
+    x = (x or "").strip().upper()
+    if not x:
+        return None
+    return "NA" if x in ("NA", "N/A") else "UNCLEAR"
+
+
+def dist_all(a, b):
+    if a == b:
+        return 0
+    return abs(a - b) if isinstance(a, int) and isinstance(b, int) else 2
+
+
+def wkappa_all(pairs):
+    """Weighted kappa on all five answers, with a non-answer as far from a score as 0 is from 2."""
+    n = len(pairs)
+    if n == 0:
+        return None
+    do = sum(dist_all(a, b) for a, b in pairs) / n
+    pa = [sum(1 for a, _ in pairs if a == k) / n for k in ANSWERS]
+    pb = [sum(1 for _, b in pairs if b == k) / n for k in ANSWERS]
+    de = sum(pa[i] * pb[j] * dist_all(x, y) for i, x in enumerate(ANSWERS) for j, y in enumerate(ANSWERS))
     if de == 0:
         return None
     return 1 - do / de
@@ -116,6 +164,16 @@ def pairs_for(rows, x, y):
     return out
 
 
+def pairs_all(rows, x, y):
+    """Like pairs_for, but keeps NA and UNCLEAR. Only blank cells are skipped."""
+    out = []
+    for r in rows:
+        a, b = answer(r[x]), answer(r[y])
+        if a is not None and b is not None:
+            out.append((a, b))
+    return out
+
+
 def by_paper(data):
     papers = defaultdict(list)
     for r in data:
@@ -141,6 +199,54 @@ def boot(papers, stat_fn, B, rng):
 
 def fmt(v):
     return "  -  " if v is None else f"{v:5.2f}"
+
+
+def proposed_checks(data, papers, B, seed, margin):
+    """P1-P3 in the module docstring. Uses its own random generator, so the numbers printed
+    by the primary analysis are the same with or without this block. Returns a dict."""
+    def delta(pairs, kappa):
+        def f(s):
+            ks = [kappa(pairs(s, x, y)) for x, y in (("t", "g"), ("t", "ai1"), ("g", "ai1"))]
+            return None if None in ks else (ks[1] + ks[2]) / 2 - ks[0]
+        return f
+
+    def human_ai(s):
+        ks = [wkappa(pairs_for(s, x, "ai1")) for x in ("t", "g")]
+        return None if None in ks else sum(ks) / 2
+
+    out = {"skipped": sum(1 for r in data if num(r["t"]) is not None and num(r["g"]) is not None
+                          and r["ai1"].strip() and num(r["ai1"]) is None),
+           "scored_by_humans": sum(1 for r in data if num(r["t"]) is not None and num(r["g"]) is not None
+                                   and r["ai1"].strip()),
+           "over": sum(1 for r in data if answer(r["t"]) == "NA" and answer(r["g"]) == "NA" and num(r["ai1"]) is not None),
+           "hh": wkappa(pairs_for(data, "t", "g"))}
+    for name, f in (("now", delta(pairs_for, wkappa)), ("all", delta(pairs_all, wkappa_all)), ("human_ai", human_ai)):
+        lo, hi, _ = boot(papers, f, B, random.Random(seed))
+        out[name] = (f(data), lo, hi)
+    bounds = [out[k][1] for k in ("now", "all", "human_ai")]
+    if None in bounds or out["hh"] is None:
+        out["pass"] = None
+    else:
+        out["pass"] = (bounds[0] > -margin and bounds[1] > -margin and bounds[2] > 0 and out["hh"] >= HH_FLOOR)
+    return out
+
+
+def print_proposed(data, papers, B, seed, margin):
+    print("\nPROPOSED EXTRA CHECKS (not yet agreed by the team; the primary test above is unchanged)")
+    c = proposed_checks(data, papers, B, seed, margin)
+    if c["pass"] is None:
+        print("  not enough data yet")
+        return
+    print(f"  AI gave NA or UNCLEAR on {c['skipped']} of {c['scored_by_humans']} rows that both humans scored; "
+          f"and scored {c['over']} rows that both humans marked NA; the primary test ignores all of these")
+    d, lo, hi = c["all"]
+    print(f"  P1 delta with non-answers counted: {d:+.2f}  95% CI [{lo:+.2f}, {hi:+.2f}]  margin -{margin:.2f}  ->  "
+          + ("ok" if lo > -margin else "NOT MET"))
+    d, lo, hi = c["human_ai"]
+    print(f"  P2 mean human-AI kappa: {d:.2f}  95% CI [{lo:.2f}, {hi:.2f}]  has to be above 0  ->  " + ("ok" if lo > 0 else "NOT MET"))
+    print(f"  P3 human-human kappa: {c['hh']:.2f}  has to be at least {HH_FLOOR}  ->  " + ("ok" if c["hh"] >= HH_FLOOR else "NOT MET"))
+    print("  Under the proposed rule the AI would " + ("PASS" if c["pass"] else "NOT PASS")
+          + " (needs the primary kappa test plus P1, P2 and P3)")
 
 
 # ---------------------------------------------------------------- fact checks
@@ -486,6 +592,7 @@ def main():
     filled = sum(1 for r in data if r["ai1"].strip())
     if filled:
         print(f"\nAI model 1 said UNCLEAR on {unclear} of {filled} rows ({unclear/filled:.0%}); above ~10% means it is dodging hard items.")
+    print_proposed(data, papers, a.boot, a.seed, a.margin)
 
 
 if __name__ == "__main__":
