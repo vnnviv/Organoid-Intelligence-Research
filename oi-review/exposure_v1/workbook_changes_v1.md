@@ -5,8 +5,8 @@
 **New Protocol row: "Validation-set exposure rule (2026-11-XX, before registration and before any validation scores)"**
 
 Before registration we found prior exposure in four validation sources. The rules each one hits:
-- Khajehnejad (8): E1 public AI pilot scores, E3 cited in the pilot anchor questions, E4 reading list, E5 target of the team's Pong replication.
-- Liu Braille (10): E1, E3, E4.
+- Khajehnejad (8): E1 public AI pilot scores, E2 scored under AI-P1.0 in the locked file, E3 cited in the pilot anchor questions, E4 reading list, E5 target of the team's Pong replication.
+- Liu Braille (10): E1, E2, E3, E4.
 - Kagan 2022 (14): E1 (6 items, from team notes), E5 (comparator in the Pong replication).
 - Jordan FinalSpark (17): E1, E3.
 
@@ -16,9 +16,9 @@ Rule: a source is exposed if it meets any of E1–E6 (definitions in the OSF sec
 
 **Edit row 22 (Validation set):** change "three of them (Khajehnejad, Liu Braille, Jordan FinalSpark) had an earlier exploratory AI pass, which is disclosed" to "four of them (Khajehnejad, Liu Braille, Jordan FinalSpark, Kagan 2022) have AI pilot scores in a public file and are replaced under the exposure rule (row [new])."
 
-**Edit row 27 (Registration timing):** change "two sources had an exploratory AI scoring pass" to "five sources have AI pilot scores in a public file committed on 1 Nov 2026, and two were scored under AI-P1.0 in a locked file ([names]); see the prior-exposure section."
+**Edit row 27 (Registration timing):** change "two sources had an exploratory AI scoring pass" to "five sources have AI pilot scores in a public file committed on 1 Nov 2026, and two were scored under AI-P1.0 in a locked file (Khajehnejad 2025 and Liu 2025 Braille); see the prior-exposure section."
 
-**Edit row 19 (AI pilot file):** it already says 5 papers. Add "committed to the public GitHub repo on 1 Nov 2026 (c7b725b)."
+**Edit row 19 (AI pilot file):** it already says 5 papers. Add "committed to the public GitHub repo on 1 Nov 2026 (07fba45)."
 
 **Validation tab:** column A is a formula from column K (Paper ID). For the 4 replaced sources, edit **K (Paper ID)** and **L (Draw order)**. Don't type into A. Check that each replacement keeps the item rows of its track (empirical: SM, UA, CT, CF, EA, RB, TR, CC).
 

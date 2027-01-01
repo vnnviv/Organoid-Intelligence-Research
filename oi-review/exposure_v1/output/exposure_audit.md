@@ -61,8 +61,11 @@ Track split: original 14 empirical / 6 review-grey; after replacement 14 / 6.
 | Source | Why it might count |
 |---|---|
 | Validation 9: FinalSpark homepage | Same company as Jordan et al. (FinalSpark Neuroplatform), which has public AI scores and was cited in the anchor questions |
+| Validation 6: A computational perspective on NeuroAI and synthetic biological intelligence | Cortical Labs co-authors, Loeffler and Kagan (authorship checked 2 Jan 2027) |
 | Validation 11: Critical dynamics ... embodied in vitro neuronal networks (Nat Commun 2023) | Cortical Labs / DishBrain group: Habibollahi, Kagan et al. 2023 Nat Commun (authorship confirmed 4 Dec 2026) |
 | Validation 12: The technology, opportunities, and challenges of SBI (Biotechnol Adv) | Cortical Labs: Kagan, Gyngell et al. 2023 Biotechnol Adv (authorship confirmed 4 Dec 2026) |
+| Validation 15: Organoid intelligence (OI): the ultimate functionality of a brain microphysiological system (ALTEX) | Same first author (Smirnova) as the roadmap on the reading list |
+| Validation 19: Human neural organoid microphysiological systems ... basic learning and memory (Commun Biol) | Cortical Labs co-authors, Loeffler, Habibollahi and Kagan; last author Smirnova (authorship checked 2 Jan 2027) |
 | Reserve 30: Cortical Labs CL1 product page | Same company as Kagan et al. (DishBrain); only grey reserve left |
 
 ## Problems found by the script

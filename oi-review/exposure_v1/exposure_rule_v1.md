@@ -5,21 +5,21 @@
 ## What was done before registration
 
 - Searching: pilot paper-index queries Q1–Q8, and pilot runs of PubMed S1 and arXiv S5 on 12 Nov 2026. Title/abstract screening was also done.
-- On 1 Nov 2026 we ran an AI pilot of rubric v1, committed to the public GitHub repo that day as `oi-review/pilot_v1/pilot_scores_ai.csv` (commit c7b725b). The prompt was not AI-P1.1. The pilot produced item scores for five sources:
+- On 1 Nov 2026 we ran an AI pilot of rubric v1, committed to the public GitHub repo that day as `oi-review/pilot_v1/pilot_scores_ai.csv` (commit 07fba45). The prompt was not AI-P1.1. The pilot produced item scores for five sources:
 
-  | Source | Items scored | How the AI read it |
+  | Source | Items answered | How the AI read it |
   |---|---|---|
-  | Khajehnejad et al. | 9 | full text |
+  | Khajehnejad et al. | 9 (8 scored, 1 NA) | full text |
   | Liu et al., Braille | 9 | full text |
-  | Jordan et al., FinalSpark | 9 | through a summary tool |
-  | Kagan et al. 2022, DishBrain | 6 | team notes only; the paper was not read |
+  | Jordan et al., FinalSpark | 9 (8 scored, 1 NA) | through a summary tool |
+  | Kagan et al. 2022, DishBrain | 6 (4 scored, 2 NA) | team notes only; the paper was not read |
   | Smirnova et al. 2023, roadmap | 4 | first 100k characters |
 
   These scores are not used as data.
-- Two sources were scored under the retired prompt AI-P1.0 and are held in a private locked file: [CONFIRM which two]. Protocol row 25 says they will be re-scored, so they are corpus sources and may be in the validation set.
-- The pilot write-up (`pilot/pilot_findings.md`) used Khajehnejad, Liu, Jordan and Smirnova to frame its eight anchor questions, and the human anchor revision responds to those questions. Kagan 2022 is listed there only as not read.
+- Two sources were scored under the retired prompt AI-P1.0 and are held in a private locked file: Khajehnejad et al. 2025 and Liu et al. 2025 (Braille), confirmed 8 Dec 2026. Protocol row 25 says they will be re-scored, so they are corpus sources and may be in the validation set.
+- The pilot write-up (`../pilot_v1/pilot_findings.md`) used Khajehnejad, Liu, Jordan and Smirnova to frame its eight anchor questions, and the human anchor revision responds to those questions. Kagan 2022 is listed there only as not read.
 - The 1 Nov scoring plan (`../search/search_protocol_v1.md`) proposed a blind human pilot on the four AI-pilot papers. [CONFIRM whether it was carried out, and by whom. If Tani or Gabe scored those papers, that is also covered by E6.]
-- Khajehnejad and Liu are on the group reading list [CONFIRM full list]. Khajehnejad et al. is the target of the team's DQN Pong replication, and that replication cites Kagan et al.'s controls as a comparator.
+- Khajehnejad, Liu and Smirnova (the 2023 roadmap) are on the group reading list [CONFIRM full list]. Khajehnejad et al. is the target of the team's DQN Pong replication, and that replication cites Kagan et al.'s controls as a comparator.
 
 ## Why this matters
 
@@ -45,8 +45,8 @@ Result on the current (unconfirmed) inputs:
 
 | Out | Rules hit | In |
 |---|---|---|
-| Khajehnejad et al. 2025 (val. 8) | E1, E3, E4, E5 | Reserve 22: From neurons to computation: biological reservoir computing for pattern recognition |
-| Liu et al., Braille (val. 10) | E1, E3, E4 | Reserve 23: Long-term potentiation and closed-loop learning in paired brain organoids |
+| Khajehnejad et al. 2025 (val. 8) | E1, E2, E3, E4, E5 | Reserve 22: From neurons to computation: biological reservoir computing for pattern recognition |
+| Liu et al., Braille (val. 10) | E1, E2, E3, E4 | Reserve 23: Long-term potentiation and closed-loop learning in paired brain organoids |
 | Kagan et al. 2022 (val. 14) | E1, E5 | Reserve 25: Engineered biological neuronal networks as basic logic operators |
 | Jordan et al. 2024 (val. 17) | E1, E3 | Reserve 26: Embodied Neurocomputation |
 
@@ -56,7 +56,8 @@ The 12 Nov 2026 proposal to swap only Khajehnejad and Liu for reserves 21 and 22
 
 The rule does not cover indirect exposure: a source from the same company or group as an exposed paper. The team should decide either "exclude none" or "exclude all of the following", and write that down:
 - Validation 9 (FinalSpark homepage), the same company as Jordan et al.
-- Validations 11 and 12, reported to be from the Cortical Labs/DishBrain group, the same group as Kagan [CONFIRM authorship].
+- Validations 6, 11, 12 and 19, which have Cortical Labs/DishBrain authors, the same group as Kagan (authorship checked Dec 2026 and 2 Jan 2027).
+- Validation 15 (Smirnova et al. 2023, ALTEX) and validation 19, which share author Lena Smirnova with the reading-list roadmap.
 - Reserve 30 (Cortical Labs CL1 page).
 
 If review/grey sources are replaced, the combined track rule gives reserve 21 and then 24, both reviews. Only reserve 30 is grey. If the team wants grey replaced only by grey, that sub-rule has to be written down now.
