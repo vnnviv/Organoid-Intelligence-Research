@@ -1,6 +1,6 @@
 # Manuscript outline v1: Methods and Results skeletons (draft, 8 Dec 2026)
 
-Target: full draft 16 Apr 2027, submission and preprint 28 May 2027 (draft plan, not yet agreed by the team). This is a skeleton: headings, what each part must say, and where the content already lives. Most of the Methods can be written now from the registration draft; the Results can only be filled after the validation (16 Feb) and main-corpus scoring.
+Target: full paper 29 Oct 2027 (proposed, not yet agreed by the whole team). This is a skeleton: headings, what each part must say, and where the content already lives. Most of the Methods can be written now from the registration draft; the Results can only be filled after the validation (proposed 28 May) and main-corpus scoring.
 
 **Reporting guideline (decide before writing).** PRISMA 2020 vs PRISMA-ScR is still open. My suggestion: PRISMA 2020 for the review, because we appraise every source with a tool (PRISMA-ScR assumes appraisal is optional), with a table of items that don't apply; GRRAS for the rater study; and check whether RAISE (guidance on AI in evidence synthesis) is the right citation for the AI part. Write the Methods in the same order as the registration so a reviewer can compare them.
 
@@ -11,7 +11,7 @@ Target: full draft 16 Apr 2027, submission and preprint 28 May 2027 (draft plan,
 | M1 Design and registration | Metascience review with a nested validation study; OSF DOI and date; what happened before registration (pilot search, screening, AI pilot) | `registration/osf_registration_draft_v1.md` GSRRF-5 to -7 | Yes, except DOI |
 | M2 Eligibility | I1-I4, E1-E8, context codes C1-C4; selection by claim, not quality | Protocol tab; GSRRF-24 | Yes |
 | M3 Search | S1-S8 strings and dates; pilot Q1-Q8 reported as pilot; citation chaining; grey literature archiving | Search_Log; `search/`; GSRRF-21 to -32 | After S2-S8 are run |
-| M4 Screening | One screener + 20% second screener + all Maybes; kappa; full-text check | GSRRF-33 to -40 | After screening |
+| M4 Screening | First screener was an AI model [CONFIRM]; say so + human 20% second screener + all Maybes; kappa; full-text check | GSRRF-33 to -40 | After screening |
 | M5 Rubric development | v1 → v1.1 → v1.2; why rule items became factual checks; human anchor revision; expert content validity (I-CVI, S-CVI/Ave); Item_Evidence | `rubric/`, `notes/`, Expert_Review | After the freeze |
 | M6 Validation study | 20 sources, random draw and seed; exposure rule and replacements; two blind raters (who they are); two LLMs (exact IDs, settings, prompt hash, no tools); order of steps; acceptance rule and margin rationale | `method/method_v1_2.md`, `exposure_v1/`, `analysis/run_ai.py` | Mostly yes |
 | M7 Main-corpus appraisal | Routing rules; human verification at cited location; blind audit 15-20% and withdrawal rule | method v1.2 "Main-corpus routing" | Yes |
@@ -40,7 +40,7 @@ Each block names the table or figure and the script or tab that produces it, so 
 
 ## If the validation result is not "non-inferior"
 
-Write R3 so it works for all three verdicts. If inconclusive or inferior, humans score the main corpus, R4 becomes "human scoring and agreement", and the AI result is reported as exploratory. Decide now who scores ~20+ more sources in that case and how long it takes, because it moves the 16 Apr draft date.
+Write R3 so it works for all three verdicts. If inconclusive or inferior, humans score the main corpus, R4 becomes "human scoring and agreement", and the AI result is reported as exploratory. Decide now who scores ~20+ more sources in that case and how long it takes, because it moves the full-paper date.
 
 ## Discussion headings (placeholders)
 

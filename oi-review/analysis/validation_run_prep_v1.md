@@ -1,21 +1,21 @@
 # AI validation run: prep and run-day guide (draft, 8 Dec 2026)
 
-Goal: the agreement result by 16 Feb 2027. This file lists what has to exist before the run, what was tested on 8 Dec, and the exact steps on the day.
+Goal: the agreement result by 28 May 2027 (proposed date, not yet agreed by the whole team; updated 2 Jan 2027). This file lists what has to exist before the run, what was tested on 8 Dec, and the exact steps on the day.
 
-## What the 16 Feb date depends on
+## What the 28 May date depends on
 
 The AI runs are the quick part (an hour or two). The date really depends on the humans: Tani and Gabe have to score 20 sources blind and agree a consensus before the AI answers are pasted in. Working backwards:
 
 | By | What | Who |
 |---|---|---|
-| 13 Jan | Rubric v1.2 frozen; AI-P1.1 built (`build-prompt`), hash recorded | Vivian + reviser |
-| 15 Jan | OSF registration (validation set frozen there) | team |
-| 15-20 Jan | Full texts collected and frozen (below); both AI runs done; outputs kept private | Vivian |
-| 20 Jan - 6 Feb | Blind human scoring, ~20 sources × 2 raters (roughly 45-60 min per source each, about 15-20 h per rater) | Tani, Gabe |
-| 6-12 Feb | Consensus | Tani, Gabe |
-| 13-16 Feb | Paste AI rows, run `agreement.py`, write up | Vivian |
+| 19 Mar at the earliest | Rubric frozen; AI-P1.1 built (`build-prompt`), hash recorded | Vivian + reviser |
+| 2 Apr | OSF registration (validation set frozen there) | team |
+| 2-5 Apr | Full texts collected and frozen (below); both AI runs done; outputs kept private | Vivian |
+| 5 Apr - 14 May | Blind human scoring, ~20 sources × 2 raters (roughly 45-60 min per source each, about 15-20 h per rater) | Tani, Gabe |
+| 14-21 May | Consensus | Tani, Gabe |
+| 21-28 May | Paste AI rows, run `agreement.py`, write up | Vivian |
 
-The human block is the tightest. If Tani and Gabe can't do ~8 hours a week each in late January, the date slips; worth asking them now (once messages to the team are back on).
+The human block is the tightest. If Tani and Gabe can't do about 3 hours a week each from 5 April to 14 May, the date slips.
 
 ## Tested on 8 Dec (mock model, no API key)
 
@@ -49,7 +49,7 @@ Not changed: there is no dated snapshot ID for current Claude models (the ID `cl
 4. Grey sources: val. 9 (FinalSpark homepage) changes over time, so everyone must score the same archived snapshot. The Wayback Machine has one from 23 Oct 2026 (`web.archive.org/web/20261023025941/https://finalspark.com/`). Val. 18 (InsightAce market report) may be a paid report; confirm what text the team actually has. If it's only a sales summary, it may fail inclusion rule I3, and that should be settled before registration, not on scoring day.
 5. `texts/` stays out of git (copyright).
 
-If the team settles indirect exposure as "exclude", validation 9, 11 and 12 change and so does this file. Re-run `exposure_audit.py` and regenerate the list.
+If the team settles indirect exposure as "exclude", validation 6, 9, 11, 12, 15 and 19 change (there may not be enough same-track reserves) and so does this file. Re-run `exposure_audit.py` and regenerate the list.
 
 ## Run day (Windows CMD, from `oi-review\analysis`)
 

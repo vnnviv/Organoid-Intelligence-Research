@@ -1,6 +1,6 @@
 # OSF registration: pre-filled draft v1 (8 Dec 2026)
 
-Status: **draft for team review. Not submitted.** Target registration date 15 Jan 2027, after the rubric freeze (13 Jan). Nothing here is final until the items marked [TEAM] are decided and the items marked [CONFIRM] are checked.
+Status: **draft for team review. Not submitted.** Proposed registration date 2 Apr 2027, after the rubric freeze (19 Mar at the earliest); the team has not agreed these dates yet. This draft still describes rubric v1.2. If the team adopts the proposed v2, GSRRF-14, -43, -45, -52 to -57 have to be rewritten. Nothing here is final until the items marked [TEAM] are decided and the items marked [CONFIRM] are checked.
 
 Template: **Generalized Systematic Review Registration** on OSF Registries (van den Akker et al. 2023, Systematic Reviews 12:170). It fits a methods/metascience review better than the standard OSF Preregistration, and PROSPERO does not take reviews without a health outcome. The field numbers below (GSRRF-n) follow the published form. The live OSF version requires every box to be filled; where a field does not apply, write "Not applicable" and why.
 
@@ -18,7 +18,7 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 **GSRRF-3 Subjects.** Metascience; neuroscience; bioengineering; research methods.
 
-**GSRRF-4 Tasks and roles (CRediT).** Tani: conceptualization, project administration, screening, blind validation rater. Vivian: methodology (rubric, validation design, scripts), software, AI runs (not a rater). Gabe: blind validation rater, screening [CONFIRM]. Second screener for the 20% sample: [TEAM]. Anchor reviser: [TEAM, name].
+**GSRRF-4 Tasks and roles (CRediT).** Tani: conceptualization, project administration, screening, blind validation rater. Vivian: methodology (rubric, validation design, scripts), software, AI runs (not a rater). Gabe: blind validation rater, screening [CONFIRM]. First title/abstract screener: an AI model (Claude) [CONFIRM wording and model version; the workbook Screening_Log names it as the single screener]. Second screener for the 20% sample: [TEAM]. Anchor reviser: [TEAM, name].
 
 ## Review methods
 
@@ -26,11 +26,11 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 **GSRRF-6 Review stages.** (1) Search, (2) screening, (3) rubric revision, expert content validation and freeze, (4) validation study: two LLMs and two blind humans appraise 20 random sources, (5) main-corpus appraisal with routing to human verification, (6) blind human audit of 15-20%, (7) synthesis and reporting.
 
-**GSRRF-7 Current review stage.** Pilot searches done (paper-index queries Q1-Q8, Nov 2026; PubMed S1 and arXiv S5 pilot runs, 12 Nov 2026). Title/abstract screening of the pilot corpus done by one screener (41 Includes). Search strings S2-S4 and S6-S8 not yet run; 1,685 new records from S1/S5 not yet screened [CONFIRM status on registration day]. No appraisal or validation scores exist. Prior AI exposure of some sources is disclosed under GSRRF-65.
+**GSRRF-7 Current review stage.** Pilot searches done (paper-index queries Q1-Q8, Nov 2026; PubMed S1 and arXiv S5 pilot runs, 12 Nov 2026). Title/abstract screening of the pilot corpus done by one screener, an AI model [CONFIRM], with no human check yet (41 Includes). Search strings S2-S4 and S6-S8 not yet run; 1,685 new records from S1/S5 not yet screened [CONFIRM status on registration day]. No appraisal or validation scores exist. Prior AI exposure of some sources is disclosed under GSRRF-65.
 
 **GSRRF-8 Start date.** October 2026 (protocol v1 written before searching, 22 Oct 2026).
 
-**GSRRF-9 End date.** Planned: full draft 16 Apr 2027; submission and preprint 28 May 2027. [TEAM: dates are a draft plan]
+**GSRRF-9 End date.** Planned: full paper 29 Oct 2027. [TEAM: proposed date, not agreed]
 
 **GSRRF-10 Background.** Organoid intelligence (OI) and related biocomputing work claim that living neural tissue can compute or learn, sometimes more efficiently than AI. These claims are cited widely in reviews and company materials. Whether the evidence supports them has not been appraised systematically: claims may extend from 2D cultures to organoids or brains, statistics may treat repeated sessions as independent, comparisons with AI may use weak baselines, and energy claims may omit life support.
 
@@ -90,7 +90,7 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 **GSRRF-36 Screener instructions.** Protocol tab and Codes tab [attach].
 
-**GSRRF-37 Screening reliability.** One main screener. A second screener independently screens a random 20% of title/abstract decisions plus every Maybe; agreement reported as Cohen's kappa. If kappa < 0.6, all records are dual-screened.
+**GSRRF-37 Screening reliability.** One main screener, an AI model for the pilot corpus [CONFIRM; TEAM: who screens the S1-S8 records]. A human second screener independently screens a random 20% of title/abstract decisions plus every Maybe; agreement reported as Cohen's kappa. If kappa < 0.6, all records are dual-screened.
 
 **GSRRF-38 Reconciliation.** Discussion; unresolved cases go to Tani.
 
@@ -134,7 +134,7 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 **GSRRF-56 Synthesis plan.** Report item profiles per source and per track, not single totals. Domain scores (Design, Comparison, Reporting) and CC shown beside any tier. Tiers, if used, by rank-based thirds; absolute bands (1.5 / 1.0) descriptive only. "Most discriminating item" is exploratory with leave-one-item-out. COI and track comparisons with exact tests (Mann-Whitney / Fisher). Review sources: item profiles only.
 
-**GSRRF-57 Inference criteria.** Validation acceptance: delta = mean(κw Tani-AI, κw Gabe-AI) − κw Tani-Gabe, 95% CI from 2,000 paper-level bootstrap resamples. Non-inferior if the lower bound > −0.15; inferior if the upper bound < −0.15; otherwise inconclusive, and humans score the main corpus. Per item: AI-assisted only if consensus-vs-AI exact agreement ≥ 70% and off-by-2 on at most [TEAM: 10% / at most one source]. Margin rationale: published LLM risk-of-bias studies report AI-human κw of about 0.3-0.5 [CHECK citations].
+**GSRRF-57 Inference criteria.** Validation acceptance: delta = mean(κw Tani-AI, κw Gabe-AI) − κw Tani-Gabe, 95% CI from 2,000 paper-level bootstrap resamples. Non-inferior if the lower bound > −0.15; inferior if the upper bound < −0.15; otherwise inconclusive, and humans score the main corpus. [TEAM: decide before registering whether the AI must also pass the proposed checks P1-P3 in `agreement.py`. As written, rows where the AI answers NA or UNCLEAR are dropped, so an AI can pass by skipping hard items; see `analysis/simulations/README.md`.] Per item: AI-assisted only if consensus-vs-AI exact agreement ≥ 70% and off-by-2 on at most [TEAM: 10% / at most one source]. Margin rationale: published LLM risk-of-bias studies report AI-human κw of about 0.3-0.5 [CHECK citations].
 
 **GSRRF-58 Synthesist blinding.** Not applicable (descriptive synthesis of scored data).
 
@@ -144,7 +144,7 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 **GSRRF-61 Publication bias.** Not tested statistically. The corpus is shaped by what is published and indexed; reported as a limitation.
 
-**GSRRF-62 Sensitivity analyses.** (1) Agreement test with Gwet's AC2. (2) Drop-one-item and alternative weights for any aggregate. (3) Exposure: if a rater exposure is found after registration, that source analysed with and without it. (4) Indirect exposure [TEAM decision: "exclude none" plus sensitivity analysis without validation 9, 11 and 12, as recommended in the 4 Dec brief].
+**GSRRF-62 Sensitivity analyses.** (1) Agreement test with Gwet's AC2. (2) Drop-one-item and alternative weights for any aggregate. (3) Exposure: if a rater exposure is found after registration, that source analysed with and without it. (4) Indirect exposure [TEAM decision: "exclude none" plus sensitivity analysis without the indirect candidates: validation 9, 11 and 12 from the 4 Dec brief, plus 6, 15 and 19 found since].
 
 **GSRRF-63 Justification.** Domain profiles rather than a composite follow risk-of-bias practice; the composite is kept only because the team needs tiers to compare.
 
@@ -156,7 +156,7 @@ Text below is pre-filled from the repo (`method/method_v1_2.md`, `search/search_
 
 ## Before pressing submit (checklist)
 
-- [ ] Rubric v1.2 frozen; Check_Items, Rubric_Anchors exported and attached; AI-P1.1 built and its SHA-256 written in GSRRF-45.
+- [ ] Rubric frozen; Check_Items, Rubric_Anchors exported and attached; AI-P1.1 built and its SHA-256 written in GSRRF-45.
 - [ ] Rater statements Part A in; `exposure_inputs.json` marked confirmed; audit re-run; output attached.
 - [ ] Team decisions recorded: indirect exposure, grey-for-grey, off-by-2, S1 string, D1-D8 in the revision packet.
 - [ ] Workbook Protocol rows 19, 22, 26, 27 and Validation/Checks tabs updated to match.
